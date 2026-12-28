@@ -17,9 +17,9 @@
 
 <img src="docs/assets/ccc-system.svg" alt="System illustration connecting camera nodes to a dedicated CM5 coordinator, Coral analysis, local DVR and verified cloud storage" width="960">
 
-<sub>System architecture · The interactive demo below covers themes only.</sub>
+<sub>System architecture · Explore CCC with four simulated cameras below.</sub>
 
-<a href="https://dread7us.github.io/ccc-camera-command-center/"><img src="docs/assets/try-themes.svg" width="960" alt="Try the interactive theme demo in your browser. No sign-in or camera required."></a>
+<a href="https://dread7us.github.io/ccc-camera-command-center/"><img src="docs/assets/try-themes.svg" width="960" alt="Open the CCC interactive demo. Try the camera wall, Library, analysis, storage and settings."></a>
 
 [Themes](#themes) · [Screenshots](#inside-ccc) · [Live views](#view-and-record) · [Library](#find-the-moment) · [Storage](#make-room-with-control) · [Architecture](#architecture) · [Validation](#validation-and-limits)
 
@@ -33,9 +33,24 @@ The public repository includes the browser interface and selected camera, analys
 
 > **Source preview** · For code review and local experiments. Hardware enrollment, administrator services, deployment tools and operating credentials are excluded. See [what is included](#repository-layout) and [security notes](SECURITY.md) before working with hardware.
 
+## Interactive demo
+
+Start on the **Camera wall** and select **Try person alert**. Open the Pine Trail clip, jump to a detected moment and toggle the overlay. Then try these paths at your own pace.
+
+| Start here | Try this |
+|---|---|
+| **Camera wall** | Rearrange the feeds, maximize one, zoom and drag to pan. Open Controls to adjust the motion zone or test recording modes. |
+| **Library** | Find a saved clip by camera, zone or object. Protect an item or send it to the sample analysis queue. |
+| **Coral analysis** | Process pending items and follow a result back to the Library. |
+| **Storage** | Review individual items, pause a simulated transfer and check the space released after verification. |
+| **Devices** | Disconnect a simulated camera and reconnect it from the wall. |
+| **Settings** | Try the theme editor, pause animation or restore the sample data. |
+
+The demo draws its own scenes and simulates devices, detections, recordings, alerts and cloud transfers. It uses the CCC theme editor. No sign-in, hardware or camera permissions are required. Refresh to start over. Applied themes stay in this browser.
+
 ## Themes
 
-**In the theme demo**, select **Open Themes** to compare presets, design a custom palette or schedule holiday changes. Your choices stay in your browser. The demo has no access to cameras, recordings or device controls.
+**In the demo**, select **Themes** to compare presets, design a custom palette or schedule holiday changes.
 
 **On a configured CCC system**, open **Home → Settings → Themes**. Pick **System**, **Light** or **Dark**, then select a theme to preview it. **Apply theme** saves it. **Cancel** or **Esc** restores your previous choice.
 
@@ -197,6 +212,7 @@ The DA owns the central Library, storage policies and Coral queue. Camera nodes 
 
 | Path | Contents |
 |---|---|
+| [index.html](index.html) and [demo](demo/) | Interactive simulation with animated scenes and sample data. |
 | [preview.html](preview.html) | Standalone theme picker and holiday scheduler. |
 | [deploy/pi4/web](deploy/pi4/web) | Shared web application, theme engine, 28 panoramas and thumbnail gallery. |
 | [deploy/pi4/app](deploy/pi4/app) | Shared capture, media, Coral, Library and policy modules. |

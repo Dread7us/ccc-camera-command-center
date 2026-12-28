@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme-preview>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; worker-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Camera Command Center · Interactive demo</title>
+<meta name="description" content="Explore four simulated cameras, capture clips, search the Library and try CCC themes, analysis and storage controls in your browser.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="deploy/pi4/web/ccc_themes.css">
+<link rel="stylesheet" href="demo/wall.css">
+<script src="deploy/pi4/web/ccc_themes.js"></script>
+<script defer src="demo/scenes.js"></script>
+<script defer src="demo/wall.js"></script>
+</head>
+<body>
+<div id="experience">
+  <header id="mast">
+    <div><div class="flag">Interactive demo &nbsp; · &nbsp; Simulated cameras</div>
+    <h1>Camera Command Center</h1></div>
+    <div class="tools"><button data-act="guide">Quick tour</button><button data-act="themes">Themes</button></div>
+  </header>
+  <nav aria-label="Demo pages"></nav>
+  <main id="panel"></main>
+  <footer>All feeds, alerts and device actions are simulations. Refresh to reset sample data. Applied themes stay in this browser.</footer>
+</div>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>

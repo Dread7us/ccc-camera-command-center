@@ -2,7 +2,9 @@
 
 [Overview](../README.md) · [Themes](themes.md) · [Security boundaries](../SECURITY.md)
 
-Run checks from the extracted repository root. The browser preview itself needs no Python or Node installation. Its quick previews and the full picker use local assets.
+Run checks from the extracted repository root. The browser preview itself needs no Python or Node installation. The demo uses static files and requires no camera services. To serve just the demo, copy index.html, demo/, and the ccc_themes.js, ccc_themes.css and ccc_scene_*.css assets from deploy/pi4/web/ to an empty folder, preserving those paths. Run a local static server from that folder.
+
+With Playwright and Chromium available, run `node tests/test_interactive_demo.cjs` to exercise the simulation using intercepted static requests. Add `--public` to test the published GitHub Pages site instead. The test allows only the listed demo resources, rejects unexpected requests and checks the desktop and mobile flows.
 
 ## Python components
 

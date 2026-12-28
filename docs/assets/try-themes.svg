@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="102" viewBox="0 0 960 102" role="img" aria-labelledby="title desc">
-<title id="title">Explore the interactive theme demo</title>
-<desc id="desc">Explore 65 palettes and 28 illustrated panoramas without signing in.</desc>
+<title id="title">Explore Camera Command Center</title>
+<desc id="desc">Try the camera wall, Library, analysis and storage workflows with sample data.</desc>
 <defs>
  <linearGradient id="night" x2="1" y2=".3"><stop stop-color="#10192e"/><stop offset=".54" stop-color="#20204a"/><stop offset="1" stop-color="#083843"/></linearGradient>
  <linearGradient id="ridge" x2=".9" y2=".1"><stop stop-color="#7562c7"/><stop offset="1" stop-color="#31b7b3"/></linearGradient>
@@ -22,8 +22,8 @@
  <rect x="732" y="23" width="205" height="56" rx="13" fill="#8ff5e0"/>
  <path fill="none" stroke="#072d38" stroke-width="2.8" stroke-linecap="round" d="M894 59l15-15m-14 0h14v14"/>
  <g font-family="Arial,Helvetica,sans-serif">
-  <text x="113" y="46" font-size="25" font-weight="700" fill="white">Explore all 65 themes</text>
-  <text x="113" y="71" font-size="16" fill="#d6dcf5">28 panoramas · No sign-in required</text>
-  <text x="758" y="58" font-size="20" font-weight="700" fill="#072d38">Theme demo</text>
+  <text x="113" y="46" font-size="25" font-weight="700" fill="white">Explore CCC in action</text>
+  <text x="113" y="71" font-size="16" fill="#d6dcf5">4 simulated cameras · No sign-in required</text>
+  <text x="758" y="58" font-size="20" font-weight="700" fill="#072d38">Launch demo</text>
  </g>
 </g></svg>

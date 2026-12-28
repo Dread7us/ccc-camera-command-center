@@ -2,7 +2,9 @@
 
 ## Scope of this preview
 
-The offline entry point is [preview.html](preview.html). It loads the local theme engine and artwork, and its content policy blocks network connections. Quick previews are temporary. Applying a theme can write appearance preferences to browser storage. Use a sample name for a custom theme.
+The [interactive demo](index.html) draws four fictional scenes in the browser. It uses local scripts and artwork, with a content policy that blocks network connections, media sources, frames, workers and form submissions. It has no sign-in flow, physical device controls or live camera URLs. GitHub Pages serves the static files. The demo keeps its sample Library, settings for simulated devices and queue in memory until the page reloads.
+
+The standalone theme picker is [preview.html](preview.html). It loads the local theme engine and artwork, and its content policy blocks network connections. Quick previews are temporary. Applying a theme can write appearance preferences to browser storage. Use a sample name for a custom theme.
 
 The other application modules are for code review and testing in isolation. They assume separately configured services on a trusted network. Do not expose them to the internet, run them with elevated privileges, point them at production storage or connect them to real devices for the preview. The sample gallery shows the complete system, including integrations outside this snapshot.
 
