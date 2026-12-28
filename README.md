@@ -17,11 +17,11 @@
 
 <img src="docs/assets/ccc-system.svg" alt="System illustration connecting camera nodes to a dedicated CM5 coordinator, Coral analysis, local DVR and verified cloud storage" width="960">
 
-<sub>System illustration · Explore the interface with sample data below.</sub>
+<sub>System architecture · The interactive demo below covers themes only.</sub>
 
 <a href="https://dread7us.github.io/ccc-camera-command-center/"><img src="docs/assets/try-themes.svg" width="960" alt="Try the interactive theme demo in your browser. No sign-in or camera required."></a>
 
-[**Live demo ↗**](https://dread7us.github.io/ccc-camera-command-center/) · [Offline preview](#try-it-offline) · [Themes](#themes) · [Screenshots](#inside-ccc) · [Live views](#view-and-record) · [Library](#find-the-moment) · [Storage](#make-room-with-control) · [Architecture](#architecture) · [Validation](#validation-and-limits)
+[Themes](#themes) · [Screenshots](#inside-ccc) · [Live views](#view-and-record) · [Library](#find-the-moment) · [Storage](#make-room-with-control) · [Architecture](#architecture) · [Validation](#validation-and-limits)
 
 </div>
 
@@ -29,23 +29,15 @@
 
 CCC brings different cameras into a consistent browser interface while keeping their settings and capabilities independent. Camera nodes capture the scene. A dedicated coordinator handles the Library, playback preparation, Coral analysis, and storage workflows.
 
-This source preview includes the browser interface and selected camera, analysis and storage modules. The guide describes CCC on a configured system. The preview runs independently of that system.
-
-## Try it offline
-
-1. Select **Code → Download ZIP** and extract it. Keep the folder structure intact.
-2. Open [**preview.html**](preview.html) from the extracted folder in a desktop browser.
-3. Select a quick preview or open **Themes** for the full gallery, color editor and holiday schedule.
-
-The preview uses the same theme engine as the camera wall. It works offline with no account, camera, cloud connection or server. Saving preferences depends on the browser’s local storage support.
+The public repository includes the browser interface and selected camera, analysis and storage modules. The guide describes how they work together on a configured system.
 
 > **Source preview** · For code review and local experiments. Hardware enrollment, administrator services, deployment tools and operating credentials are excluded. See [what is included](#repository-layout) and [security notes](SECURITY.md) before working with hardware.
 
 ## Themes
 
-[**Open the interactive theme gallery ↗**](https://dread7us.github.io/ccc-camera-command-center/) and select **Open Themes**. Try Snowfall, switch between light and dark, or build a custom palette. The demo saves your choices in your browser and has no connection to a camera system.
+**In the theme demo**, select **Open Themes** to compare presets, design a custom palette or schedule holiday changes. Your choices stay in your browser. The demo has no access to cameras, recordings or device controls.
 
-Open **Home → Settings → Themes**. Pick **System**, **Light** or **Dark**, then select a theme to preview it. **Apply theme** saves it. **Cancel** or **Esc** restores your previous choice.
+**On a configured CCC system**, open **Home → Settings → Themes**. Pick **System**, **Light** or **Dark**, then select a theme to preview it. **Apply theme** saves it. **Cancel** or **Esc** restores your previous choice.
 
 | Choose | What changes |
 |---|---|
@@ -205,7 +197,7 @@ The DA owns the central Library, storage policies and Coral queue. Camera nodes 
 
 | Path | Contents |
 |---|---|
-| [preview.html](preview.html) | Interactive theme preview. Start here after extraction. |
+| [preview.html](preview.html) | Standalone theme picker and holiday scheduler. |
 | [deploy/pi4/web](deploy/pi4/web) | Shared web application, theme engine, 28 panoramas and thumbnail gallery. |
 | [deploy/pi4/app](deploy/pi4/app) | Shared capture, media, Coral, Library and policy modules. |
 | [deploy/da](deploy/da) | Coordinator-specific versions of selected shared files. For coordinator code, check this path first, then the shared tree. |
@@ -215,7 +207,7 @@ The DA owns the central Library, storage policies and Coral queue. Camera nodes 
 
 ## Project status
 
-The source is a reviewable snapshot. The historical `pi4` name includes shared coordinator code. A complete deployment also needs compatible services, device configuration, a verified storage volume, suitable hardware and separate enrollment. The browser pages under `deploy/` expect those APIs. Use the root preview to explore themes without the services.
+The source is a reviewable snapshot. The historical `pi4` name includes shared coordinator code. A complete deployment also needs compatible services, device configuration, a verified storage volume, suitable hardware and separate enrollment. The browser pages under `deploy/` expect those APIs.
 
 Installation-specific entry points, privileged tools, private operational history, real media, notification destinations, device identities, artwork source files and third-party native patches are excluded. The sample browser tests simulate cameras and watch state. [Validation instructions](docs/validation.md) describe the tested boundaries.
 

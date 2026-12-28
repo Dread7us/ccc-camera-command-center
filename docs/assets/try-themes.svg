@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="102" viewBox="0 0 960 102" role="img" aria-labelledby="title desc">
-<title id="title">Try the live theme demo</title>
+<title id="title">Explore the interactive theme demo</title>
 <desc id="desc">Explore 65 palettes and 28 illustrated panoramas without signing in.</desc>
 <defs>
  <linearGradient id="night" x2="1" y2=".3"><stop stop-color="#10192e"/><stop offset=".54" stop-color="#20204a"/><stop offset="1" stop-color="#083843"/></linearGradient>
@@ -24,6 +24,6 @@
  <g font-family="Arial,Helvetica,sans-serif">
   <text x="113" y="46" font-size="25" font-weight="700" fill="white">Explore all 65 themes</text>
   <text x="113" y="71" font-size="16" fill="#d6dcf5">28 panoramas · No sign-in required</text>
-  <text x="758" y="58" font-size="20" font-weight="700" fill="#072d38">Try live demo</text>
+  <text x="758" y="58" font-size="20" font-weight="700" fill="#072d38">Theme demo</text>
  </g>
 </g></svg>
