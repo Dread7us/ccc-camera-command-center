@@ -1,0 +1,16 @@
+{
+  "name": "T-Camera Motion Hub",
+  "short_name": "T-Camera",
+  "description": "Private motion camera, Raspberry Pi HD archive, and Coral Edge TPU viewer",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#05080b",
+  "theme_color": "#07110f",
+  "icons": [
+    {"src": "/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

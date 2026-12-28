@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Storage Workflows · Camera Library</title><link rel="preload" as="style" href="/ccc_themes.css?v=397ad94ddc2e"><script src="/ccc_themes.js?v=60b2d5b40ef5"></script><link rel="stylesheet" href="/ccc_themes.css?v=397ad94ddc2e">
+<link rel="icon" type="image/svg+xml" href="/app-icon.svg"><link rel="stylesheet" href="/library_workflows.css?v=20261107-1"><link rel="stylesheet" href="/library_storage_overview.css?v=20261024-1">
+<script>(()=>{try{document.documentElement.dataset.theme=localStorage.getItem('camera-overview-theme-v1')||'auto'}catch(_){document.documentElement.dataset.theme='auto'}})();</script><link rel="stylesheet" href="/library_space_guard.css?v=20261122-1"><style>
+.daily-budget>div,.batch-meter-head{flex-wrap:wrap;row-gap:4px}
+#dailyBudgetLabel,.batch-meter-head>:last-child{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+</style></head>
+<body><script>window.CCCAppearance?.startPage?.();</script><main class="workflows-page">
+<header class="workflows-header">
+  <div>
+    <a class="back" href="/recordings">← Camera Library</a>
+    <h1>Storage workflows</h1>
+    <p>Back up recordings, free DVR space, and choose what stays in your Library.</p>
+  </div>
+  <label class="appearance-setting">Appearance<select id="appearance"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+</header><script>window.CCCAppearance?.prepareHeader();</script>
+<div class="workflow-overview">
+  <section class="hero" aria-labelledby="mode">
+    <div>
+      <span class="eyebrow">AUTOMATION</span>
+      <h2 id="mode">Checking workflow status…</h2>
+      <p id="safety">Review the files and actions before approving a workflow.</p>
+      <p class="muted" id="runtime"></p>
+    </div>
+    <div class="hero-actions"><button id="guidedSetup" class="primary" type="button">Open guided setup</button><button id="pause" class="danger" type="button">Pause all workflows</button><button id="reload" type="button">Refresh status</button></div>
+  </section>
+  <section class="live-activity" aria-labelledby="activityHeading">
+    <div class="activity-heading">
+      <span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
+      <h2 id="activityHeading">Live activity</h2>
+    </div>
+    <div class="activity-copy" aria-live="polite" aria-atomic="true">
+      <p id="activityTitle"></p>
+      <p id="activityDetail"></p>
+      <p id="backupPhase">Checking backup processing…</p>
+    </div>
+    <a id="activityReconnect" class="activity-reconnect" hidden>Reconnect cloud account →</a>
+    <div class="activity-progress">
+      <progress id="backupProgress" max="100" value="0" hidden aria-label="Archive transfer progress"></progress>
+      <span id="activityPercent"></span>
+    </div>
+    <p id="activitySummary"></p>
+    <div id="dailyBudget" class="daily-budget" hidden>
+      <div><strong>Shared daily allowance</strong><span id="dailyBudgetLabel"></span></div>
+      <progress id="dailyBudgetProgress" max="100" value="0" aria-label="Higher usage of the daily file and data allowances"></progress>
+      <p id="dailyBudgetDetail"></p>
+    </div>
+    <div class="activity-links">
+      <details class="activity-workers">
+        <summary>Processing devices</summary>
+        <div id="backupWorkers" class="form-grid"></div>
+        <p class="hint">Available devices can prepare archives when they have spare capacity. Live cameras and previews have priority. The DVR handles uploads and verification.</p>
+      </details>
+      <a id="activityReports" href="#reports">View batches →</a>
+    </div>
+  </section>
+</div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<section class="workflow-storage" data-storage-dashboard="workflows" data-storage-default-open="false" aria-label="Storage and automation overview"></section>
+<nav class="tabs" aria-label="Workflow sections"><button data-tab="rules" aria-pressed="true">Workflows & schedule</button><button data-tab="cloud">Cloud destinations</button><button data-tab="reports">Batches & reports <span id="pendingBadge"></span></button><button data-tab="trash">Trash & restore</button><button data-tab="archives">Archives</button></nav>
+<section id="tab-rules" class="tab-panel">
+  <section id="spaceGuard" class="space-guard" aria-labelledby="spaceGuardTitle"></section>
+  <div class="workflow-section" aria-labelledby="workflowScope">
+    <div class="section-heading">
+      <div><span class="eyebrow">FILE RULES</span><h2 id="workflowScope">Choose what happens to your files</h2><p>Set the cameras, media types, minimum capture age, and action for each workflow. CCC checks eligible workflows from top to bottom and uses the first match for each file.</p><p id="workflowCount" class="hint"></p></div>
+      <button id="addRule" class="primary">＋ Add workflow</button>
+    </div>
+    <p id="workflowOverlap" class="connection-feedback" hidden></p>
+    <div id="rules"></div>
+    <div class="action-guide" aria-label="Cloud storage actions">
+      <p><strong>Copy to cloud</strong><span>Keep one copy on the DVR and another in the cloud.</span></p>
+      <p><strong>Move to cloud &amp; free DVR space</strong><span>Release the DVR copy as soon as the cloud copy is verified.</span></p>
+    </div>
+  </div>
+  <div class="workflow-section schedule-section" aria-labelledby="scheduleHeading">
+    <span class="eyebrow">AUTOMATION</span><h2 id="scheduleHeading">Shared schedule</h2>
+    <p class="muted">These settings apply to future batches across all workflows. Capture age selects the files. The schedule determines when CCC checks for them.</p>
+    <p id="scheduleSummary" class="notice"></p>
+    <div class="form-grid schedule-fields">
+      <label>Daily review time · DVR local time<input id="runTime" type="time" value="03:30"><span>When CCC checks for eligible files.</span></label>
+      <label>Advance warning · hours<input id="warningHours" type="number" min="1" max="720" value="24"><span>How long future batches wait before they can start.</span></label>
+    </div>
+    <div class="approval-setting">
+      <label class="check"><input id="reviewEveryBatch" type="checkbox" checked>Require my approval for every future batch</label>
+      <p class="hint">With approval off, future batches can start after the warning period. Look in Batches &amp; reports for upcoming work and its earliest start time.</p>
+    </div>
+    <details class="schedule advanced-limits">
+      <summary><span>Advanced limits</span><small>Trash retention, daily budget, CPU, and cloud speed</small></summary>
+      <div class="form-grid">
+        <label>Recoverable Trash · days<input id="trashDays" type="number" min="1" max="365" value="7"><span>Keep Trash-based removals on disk for this long. Verified cloud moves release space immediately.</span></label>
+        <label>File-count limit per day<input id="dailyItems" type="number" min="0" max="10000" step="1" value="100" aria-describedby="dailyItemsHelp"><span id="dailyItemsHelp">Enter 0 for no file-count limit, or 1–10,000. The daily data allowance still applies.</span></label>
+        <label>Maximum source GiB per day<input id="dailyGiB" type="number" min="1" max="1024" value="20"><span>Limit the combined size of original files processed each day.</span></label>
+        <label>Pause above DVR CPU · %<input id="cpuCeiling" type="number" min="10" max="90" value="65"><span>When local CPU use exceeds this limit, CCC defers CPU-intensive work on the DVR.</span></label>
+        <label>Cloud upload / verify limit · MiB/s<input id="uploadMiB" type="number" min="1" max="100" value="4"><span>Cap upload and verification read-back speed.</span></label>
+      </div>
+    </details>
+  </div>
+  <div class="sticky-actions"><span id="draftState">Checking saved workflow settings…</span><button id="saveDraft">Save draft &amp; pause automation</button><button id="previewRules" class="primary">Review matching files →</button></div>
+</section>
+<section id="tab-cloud" class="tab-panel" hidden><div class="section-heading"><div><h2>Your cloud. Your space. Your choice.</h2><p>Keep a backup on both devices, or move older captures to verified cloud storage and free space on your recording drive.</p></div><button id="startCloudSetup" class="primary" type="button">＋ Set up cloud backup / offload</button></div>
+<div class="cloud-safety"><strong>Connect → Check → Review → Approve</strong><span>Setup never starts an upload or enables cleanup. This application never syncs deletions to your cloud.</span></div>
+<div id="cloudSetup" class="notice"></div><h3>Saved destinations</h3><div id="destinations"></div>
+<details class="cloud-advanced"><summary>Add a destination manually · advanced</summary><form id="destinationForm"><div class="form-grid"><label>Display name<input id="destinationName" maxlength="80" placeholder="Family camera backup" required></label><label>Connected cloud account<select id="destinationRemote" required></select></label><label>Cloud folder · relative path<input id="destinationFolder" value="Camera-Library" maxlength="180" required></label></div><div class="actions"><button id="testDestination" type="button">Test connection · read only</button><button class="primary" id="saveDestination" type="submit">Save destination</button></div><p id="newDestinationResult" class="connection-feedback" role="status" aria-live="polite" hidden></p></form></details>
+<details class="cloud-advanced"><summary>Supported cloud services & secure authorization</summary><div id="providerList" class="provider-list"></div><p class="hint">The CCC coordinator manages cloud access. Sign in on your cloud provider’s own page. Failed verification always preserves the original. Never disable account security to make a destination work.</p></details></section>
+<section id="tab-reports" class="tab-panel" hidden><div class="section-heading"><div><h2>Batches & reports</h2><p>These are file lists and processing history, not extra workflows. A one-time batch runs once; a scheduled batch comes from the saved workflow collection.</p></div><label>Show batches<select id="batchFilter"><option value="all">All batches</option><option value="active">Active batches</option><option value="inactive">Inactive batches</option><option value="removed">Removed reports</option></select></label></div><p class="hint">Active means awaiting approval, queued or processing. Inactive means draft, finished or cancelled. Stop a batch to cancel its remaining work; removing a report only clears it from this list. This filter is saved in this browser. The latest 100 reports are listed.</p><p id="batchCount" class="hint" role="status"></p><div id="plans"></div></section>
+<section id="tab-trash" class="tab-panel" hidden><h2>A chance to change your mind</h2><p class="muted">Restore original media, its saved orientation and detection metadata before expiry. Restored originals are automatically protected from future workflows. Pausing workflows stops automatic expiry.</p><div id="trash"></div></section>
+<section id="tab-archives" class="tab-panel" hidden><h2>Portable, verified archives</h2><p class="muted">ZIP bundles include capture details, orientation and detection metadata. Lossless ZIP preserves original bytes and may not shrink already-compressed media. H.264 options are explicitly lossy and use the existing load-aware worker pool; native dimensions and smaller-preview options are distinct. Cloud transfer staging copies are removed only after verification.</p><div id="archives"></div><h3>Where your DVR space goes</h3><div id="breakdown"></div></section>
+</main>
+<aside id="workflowToast" class="workflow-toast" role="status" aria-live="polite" hidden><span id="workflowToastText"></span><button id="workflowToastClose" aria-label="Dismiss notification" type="button">×</button></aside>
+<dialog id="cloudWizard" class="cloud-wizard" aria-labelledby="setupTitle" aria-describedby="setupProgress">
+<header><div><span class="eyebrow">YOUR FILES. SAFELY BACKED UP.</span><h2 id="setupTitle">Let’s set up your cloud backup.</h2><p id="setupProgress" class="muted"></p></div><button id="setupClose" type="button" aria-label="Close cloud setup">×</button></header>
+<ol class="setup-steps" aria-label="Setup progress"><li data-step-dot="0">1 <span>Account</span></li><li data-step-dot="1">2 <span>Folder</span></li><li data-step-dot="2">3 <span>Connection</span></li><li data-step-dot="3">4 <span>Backup choices</span></li><li data-step-dot="4">5 <span>Review</span></li></ol>
+<h3 id="setupStepTitle" tabindex="-1">Account</h3>
+<div data-setup-step="0"><p>Choose an account already connected securely to this DVR.</p><label>Connected cloud account<select id="setupRemote"></select></label><p class="hint">A “remote” is simply the saved connection name on your DVR. It is not another device or your browser’s Google login.</p><button id="setupRefresh" type="button">Refresh connected accounts</button>
+<div id="setupAccountHelp" class="notice"><strong>No account listed yet? There is one secure administrator step.</strong><ol><li>Authorize your chosen service on the DVR using its secure account-connection instructions.</li><li>Complete the service’s sign-in and consent in your browser. Do not paste passwords, client secrets or tokens here.</li><li>Return to this guide and select <strong>Refresh connected accounts</strong>.</li></ol><p>For Google Drive, long-term backups need an OAuth configuration suitable for unattended use. A Testing authorization can expire. Connecting an account never starts recording transfers.</p><a href="https://rclone.org/remote_setup/" target="_blank" rel="noopener noreferrer">Administrator guide: secure remote authorization ↗</a></div></div>
+<div data-setup-step="1" hidden><p>Give the destination a friendly name and choose an existing folder that this account can access.</p><div class="setup-fields"><label>Backup name<input id="setupName" maxlength="80" autocomplete="off"></label><label>Folder in your cloud account<input id="setupFolder" maxlength="180" autocomplete="off" value="Camera-Library"></label></div><p class="notice">Use a relative path, such as <strong>Camera-Library</strong> or <strong>Camera-Library/Upstairs</strong>—not a website link or drive letter. With Google Drive’s limited permission, use a folder created by this DVR connection. This read-only check does not create folders.</p></div>
+<div data-setup-step="2" hidden><p>Check the account and folder before moving on. This test reads the folder only; it does not upload or delete anything.</p><button id="setupTest" class="primary" type="button">Check my connection</button><p id="setupTestResult" class="connection-feedback" role="status" aria-live="polite" hidden></p><p class="hint">A successful check confirms read access. Upload permission and full checksum verification are checked during each actual backup. If access fails, fix the folder or reconnect the account securely, then retry here.</p></div>
+<div data-setup-step="3" hidden><p>Choose what to transfer and what should remain on the DVR.</p><div class="setup-fields"><label>Devices · Ctrl-click to select several<select id="setupCameras" multiple size="4"></select></label><label>Media<select id="setupMedia"><option value="both">Photos and videos</option><option value="videos">Videos only</option><option value="photos">Photos only</option></select></label><label>Capture stream<select id="setupCapture"><option value="exclude_manual">Automatic captures · exclude manual</option><option value="all">All captures</option><option value="motion">Motion / event captures</option><option value="manual">Manual captures only</option><option value="interval">Interval / other captures</option></select></label><label>Captures older than · days<input id="setupAge" type="number" min="1" max="3650" value="1"></label><label class="setup-action">After verified cloud upload<select id="setupAction"><option value="cloud_copy">Keep DVR originals · backup only</option><option value="cloud_offload">Free DVR space · move to cloud, no Trash hold</option></select></label></div><p class="notice"><strong>Original quality, always.</strong> Portable ZIP archives include original media, saved orientation and detection metadata. Offload removes local originals only after a full cloud download matches the checksum. The cloud archive then becomes the remaining copy; no local Trash restore. Daily budgets and approval settings remain unchanged.</p></div>
+<div data-setup-step="4" hidden><dl id="setupSummary" class="setup-summary"></dl><p id="setupExisting" class="notice"></p><label class="check"><input id="setupAck" type="checkbox">Save this destination and the selected workflow as a draft. I will review the exact files and any local removals before anything runs.</label></div>
+<p id="setupError" class="connection-feedback" role="status" aria-live="polite" hidden></p><footer class="actions"><span class="hint">No uploads. No deletions. No automatic activation.</span><button id="setupBack" type="button">← Back</button><button id="setupNext" class="primary" type="button">Continue →</button><button id="setupFinish" class="primary" type="button" hidden>Save setup & review exact files →</button></footer></dialog>
+<dialog id="review" aria-labelledby="reviewTitle"><header><div><span class="eyebrow">EXACT, REVISION-BOUND MANIFEST</span><h2 id="reviewTitle">Review this batch</h2></div><button id="closeReview" aria-label="Close review">×</button></header><p id="reviewSummary"></p><p id="reviewTiming" class="notice"></p><div class="table-scroll"><table><thead><tr><th>File / device</th><th>Captured</th><th>Size</th><th>Action</th><th>Outcome</th></tr></thead><tbody id="reviewItems"></tbody></table></div><div class="actions"><button id="previousItems">← Previous</button><span id="reviewPage"></span><button id="nextItems">Next →</button><a id="reportDownload" class="button" download>Download complete CSV</a></div><p class="notice"><strong>Cloud offload:</strong> full cloud verification, then immediate local removal; no Trash waiting period. The cloud archive is the remaining copy. <strong>Other removal actions:</strong> recoverable Trash first. H.264 compression is lossy and cannot be used for cloud offload. Camera resolution, frame rate and recording settings never change.</p><label id="cloudOnlyLabel" class="check offload-confirm" hidden><input id="cloudOnlyAck" type="checkbox">I understand cloud offload removes DVR originals immediately after verification. Cloud storage becomes the remaining copy; these files cannot be restored from local Trash.</label><label class="check"><input id="acknowledge" type="checkbox">I have reviewed the exact files, destinations, quality and local-removal actions.</label><label class="check immediate-choice"><input id="immediate" type="checkbox"><span><strong>Start this reviewed batch immediately.</strong> Skip its advance-warning delay.</span></label><p id="reviewStatus" role="status"></p><p class="hint">Check “Start this reviewed batch immediately” to enable either run-now option. Future batches keep your saved schedule, warning period and approval preference. Daily limits and verification checks apply to every option.</p>
+<footer class="actions review-start-actions"><button id="cancelBatch" class="danger">Cancel this batch</button><div class="review-action-grid" role="group" aria-label="Start and schedule options">
+<div><button id="runOnce" disabled>Run once now</button><small>Process this list now. Your future schedule stays unchanged.</small></div>
+<div><button id="activate" disabled>Schedule only · with advance warning</button><small>Enable these rules. This list waits for the warning period.</small></div>
+<div><button id="runAndSchedule" class="primary" disabled>Run now + schedule future items</button><small>Start this list now and keep these rules enabled for future eligible recordings.</small></div>
+</div></footer></dialog>
+<dialog id="manageDialog" class="manage-dialog" aria-labelledby="manageTitle" aria-describedby="manageCopy"><h2 id="manageTitle"></h2><p id="manageCopy"></p><p id="manageError" class="status" role="status"></p><footer class="actions"><button id="manageCancel" type="button">Keep it</button><button id="manageConfirm" type="button" class="danger"></button></footer></dialog>
+<script src="/library_storage_overview.js?v=5065dc19e6c5"></script><script src="/library_workflow_manager.js?v=20261122-1"></script><script src="/library_cloud.js?v=20261116-1"></script><script src="/library_workflows.js?v=da73f837340c"></script><script src="/library_space_guard.js?v=20261122-1"></script></body></html>

@@ -1,0 +1,7 @@
+.camera-overview .overview-audio[hidden]{display:none!important}
+.camera-overview .overview-audio{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;grid-column:1/-1}
+.camera-overview .overview-audio svg{width:18px;height:18px;flex:0 0 18px}
+.camera-overview .overview-audio:disabled{opacity:.6;cursor:default}
+.camera-overview.overview-wall .overview-audio span{display:none}
+.camera-overview.overview-wall .overview-audio::after{display:none!important}
+.camera-overview.overview-wall .overview-audio svg{width:21px;height:21px;flex-basis:21px}

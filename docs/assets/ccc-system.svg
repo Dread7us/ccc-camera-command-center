@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+  <title id="title">Camera Command Center system overview</title>
+  <desc id="desc">Discovered camera nodes connect to a dedicated CM5 coordinator. It hosts the Library, works with Coral analysis and connects the local DVR to verified cloud storage.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#201d32"/><stop offset="1" stop-color="#122a2c"/></linearGradient>
+    <linearGradient id="hub" x2="0" y2="1"><stop stop-color="#302840"/><stop offset="1" stop-color="#202332"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="958" height="438" rx="24" fill="url(#bg)" stroke="#3c4255"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="40" y="44" fill="#c4b2ff" font-size="12" font-weight="700" letter-spacing="2">CAMERA COMMAND CENTER</text>
+    <text x="40" y="77" fill="#eff2f9" font-size="24" font-weight="650">Many cameras. One thoughtful control room.</text>
+    <g fill="none" stroke="#6b7287" stroke-width="2">
+      <path d="M258 166H298V232H338M258 232H338M258 298H298V232"/>
+      <path d="M602 232H647V166H694M647 232H694M647 232V298H694"/>
+    </g>
+    <g fill="#8be0cb"><circle cx="298" cy="232" r="4"/><circle cx="647" cy="232" r="4"/></g>
+    <g fill="#181e2b" stroke="#424b60">
+      <rect x="40" y="137" width="218" height="58" rx="12"/>
+      <rect x="40" y="203" width="218" height="58" rx="12"/>
+      <rect x="40" y="269" width="218" height="58" rx="12"/>
+    </g>
+    <g stroke="#8be0cb" stroke-width="2" fill="none">
+      <rect x="58" y="156" width="24" height="18" rx="4"/><circle cx="70" cy="165" r="4"/>
+      <rect x="58" y="222" width="24" height="18" rx="4"/><circle cx="70" cy="231" r="4"/>
+      <rect x="58" y="288" width="24" height="18" rx="4"/><circle cx="70" cy="297" r="4"/>
+    </g>
+    <g fill="#eff2f9" font-size="14" font-weight="600">
+      <text x="98" y="163">Raspberry Pi 4</text><text x="98" y="229">Camera CM5</text><text x="98" y="295">Raspberry Pi 3</text>
+    </g>
+    <g fill="#acb6c9" font-size="11">
+      <text x="98" y="180">Camera node</text><text x="98" y="246">Camera + movement tools</text><text x="98" y="312">Camera node</text>
+    </g>
+    <rect x="338" y="122" width="264" height="220" rx="20" fill="url(#hub)" stroke="#a18ccf" stroke-width="1.5"/>
+    <rect x="359" y="143" width="222" height="99" rx="11" fill="#151a27" stroke="#514760"/>
+    <g fill="#8be0cb"><circle cx="375" cy="160" r="3"/><rect x="370" y="180" width="78" height="46" rx="5" opacity=".18"/><rect x="455" y="180" width="51" height="46" rx="5" opacity=".12"/><rect x="513" y="180" width="51" height="46" rx="5" opacity=".12"/></g>
+    <text x="387" y="164" fill="#acb6c9" font-size="10" letter-spacing="1">LIVE / LIBRARY / STORAGE</text>
+    <text x="360" y="272" fill="#eff2f9" font-size="19" font-weight="650">CM5 coordinator</text>
+    <text x="360" y="296" fill="#c4b2ff" font-size="13">Distiller Alpha · dedicated host</text>
+    <text x="360" y="320" fill="#acb6c9" font-size="11">Browser UI · catalog · media preparation</text>
+    <g fill="#181e2b" stroke="#424b60">
+      <rect x="694" y="137" width="226" height="58" rx="12"/>
+      <rect x="694" y="203" width="226" height="58" rx="12"/>
+      <rect x="694" y="269" width="226" height="58" rx="12"/>
+    </g>
+    <g fill="#c4b2ff" font-size="14" font-weight="600">
+      <text x="713" y="162">Coral TPU</text><text x="713" y="228">Local DVR + Library</text><text x="713" y="294">Verified cloud storage</text>
+    </g>
+    <g fill="#acb6c9" font-size="11">
+      <text x="713" y="180">Sampled object annotations</text><text x="713" y="246">Record · search · review</text><text x="713" y="312">Upload · verify · free local space</text>
+    </g>
+    <path d="M40 365H920" stroke="#3c4255"/>
+    <text x="40" y="396" fill="#acb6c9" font-size="12">Dynamic camera inventory</text>
+    <text x="362" y="396" fill="#acb6c9" font-size="12">Independent capture settings</text>
+    <text x="695" y="396" fill="#acb6c9" font-size="12">A unified DVR / cloud view</text>
+  </g>
+</svg>

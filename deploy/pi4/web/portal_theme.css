@@ -1,0 +1,34 @@
+/* Keep the existing portal controls and image surfaces; theme their chrome. */
+:root[data-theme="light"]{color-scheme:light;--bg:#eef5f7;--card:#fff;--line:#c9d7dd;--mint:#08755e;--amber:#8a5a00;--red:#b82f45;--muted:#58717c}
+:root[data-theme="light"] body{background:radial-gradient(circle at 50% -20%,#dff3ef 0,transparent 42%),var(--bg);color:#18303a}
+:root[data-theme="light"] :is(.card,.side,.viewer,.details,.events,.ai-panel,.settings-dialog,.archive-dialog,.download-dialog,.camera-health-panel,.alert-center,.alert-feed,.alert-item,.alert-rules,.motion-review-dialog){background:#fff!important;color:#18303a!important;border-color:#bfd1d8!important;box-shadow:none!important}
+:root[data-theme="light"] :is(h1,h2,h3,.pill b,.datum b,.download-choice strong,.archive-card-copy strong,.archive-fact b,.camera-health-grid strong,.camera-health-panel summary){color:#18303a!important}
+:root[data-theme="light"] :is(p,small,.meta,.empty,.section-label,.datum span,.download-choice span,.archive-page,.archive-message,.archive-card-copy span,.camera-health-note,.camera-health-panel pre,.settings-close,.archive-close){color:#58717c!important}
+:root[data-theme="light"] :is(.pill,.action,.datum,.event,.page-btn,.settings-open,.network-tile,.download-choice,.archive-card,.archive-fact,.archive-pager button,.archive-shot-foot a,.camera-choice,.profile-card,.template-orientation,.motion-choice,.alert-control){background:#f7fafb!important;color:#18303a!important;border-color:#c9d7dd!important}
+:root[data-theme="light"] :is(button,select,input){background:#f7fafb;color:#18303a;border-color:#b9ccd4}
+:root[data-theme="light"] :is(.action.primary,.download-choice.preferred,.event.active,button[data-toggle-state="on"],.action[data-toggle-state="on"]){background:#d7f5eb!important;color:#08755e!important;border-color:#72bdaa!important}
+:root[data-theme="light"] :is(.action.danger,button[data-toggle-state="off"]){color:#b82f45!important}
+:root[data-theme="light"] :is(.hero-icon,.datum-icon,.logo,#archiveOpen .archive-action-icon){background:#e7f5f1!important;color:#08755e!important;border-color:#a9d8cc!important}
+:root[data-theme="light"] :is(.datum.hero,.archive-head){background:linear-gradient(135deg,#e7f5f1,#fff)!important;border-color:#a9d8cc!important}
+:root[data-theme="light"] .archive-shot{background:#fff!important;color:#18303a!important;border-color:#bfd1d8!important}
+:root[data-theme="light"] .archive-storage{background:#f7fafb!important;color:#18303a!important;border-color:#bfd1d8!important}
+:root[data-theme="light"] .storage-values b{color:#18303a!important}
+:root[data-theme="light"] .archive-badge{background:#edf3f5;color:#405d69}
+:root[data-theme="light"] .archive-badge.hd{background:#d7f5eb;color:#08755e}
+:root[data-theme="light"] :is(.ai-panel,.ai-embedded,.ai-result){background:linear-gradient(135deg,#f2edff,#fff)!important;border-color:#c9bff0!important}
+:root[data-theme="light"] :is(.ai-panel h2,.ai-result b){color:#5b42a7!important}
+:root[data-theme="light"] :is(.setting-warning,.camera-health-warning){color:#8a5a00!important}
+:root[data-theme="light"] #archiveOpen{background:#f7fafb!important;color:#18303a!important;border-color:#c9d7dd!important;box-shadow:none!important}
+:root[data-theme="light"] :is(.settings-body,.profile-editor,.wifi-form label,.camera-settings-head,.motion-settings){color:#18303a!important}
+:root[data-theme="light"] .actions{background:transparent!important}
+.portal-appearance{display:grid;gap:8px;margin-top:18px;color:var(--muted);font-weight:700}
+.portal-appearance select{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit}
+.portal-empty-note{padding:10px 2px;color:var(--muted);font-size:13px;line-height:1.5}
+.portal-metadata{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--muted);overflow-wrap:anywhere}
+.portal-metadata h3{margin:0 0 12px;color:inherit;font-size:15px}
+.portal-metadata-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.portal-metadata-grid dt{font-size:11px;color:var(--muted)}
+.portal-metadata-grid dd{margin:4px 0 0;font-weight:700;color:inherit}
+.portal-metadata pre{max-height:280px;overflow:auto;white-space:pre-wrap;font-size:12px}
+.portal-metadata summary{cursor:pointer}
+@media(max-width:500px){.portal-metadata-grid{grid-template-columns:1fr}}

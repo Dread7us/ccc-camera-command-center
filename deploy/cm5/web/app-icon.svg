@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#163b42"/>
+      <stop offset="0.55" stop-color="#09171b"/>
+      <stop offset="1" stop-color="#030708"/>
+    </radialGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#7ffff0"/>
+      <stop offset="1" stop-color="#20c99b"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="25" y="25" width="462" height="462" rx="96" fill="none" stroke="#21434a" stroke-width="6"/>
+  <path d="M111 181c0-29 23-52 52-52h42l22-31h92l22 31h18c29 0 52 23 52 52v177c0 29-23 52-52 52H163c-29 0-52-23-52-52z" fill="#0c2023" stroke="url(#mint)" stroke-width="13"/>
+  <circle cx="260" cy="270" r="93" fill="#061012" stroke="#296c68" stroke-width="13"/>
+  <circle cx="260" cy="270" r="58" fill="#07191b" stroke="url(#mint)" stroke-width="14" filter="url(#glow)"/>
+  <circle cx="260" cy="270" r="25" fill="#49eebe"/>
+  <circle cx="357" cy="183" r="12" fill="#ffb84c"/>
+  <path d="M73 256h43M404 256h35M256 73v39M256 409v30" stroke="#49eebe" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+</svg>

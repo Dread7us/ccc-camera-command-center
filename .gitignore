@@ -1,0 +1,25 @@
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+secrets.local.env
+secrets.*.env
+*.pem
+*.key
+id_ed25519*
+known_hosts
+
+# Runtime data and developer artifacts
+__pycache__/
+*.py[cod]
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+captures/
+recordings/
+runtime-config/
+*.sqlite3
+*.db

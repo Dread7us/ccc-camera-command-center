@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="102" viewBox="0 0 960 102" role="img" aria-labelledby="title desc">
+<title id="title">Try the live theme demo</title>
+<desc id="desc">Explore 65 palettes and 28 illustrated panoramas without signing in.</desc>
+<defs>
+ <linearGradient id="night" x2="1" y2=".3"><stop stop-color="#10192e"/><stop offset=".54" stop-color="#20204a"/><stop offset="1" stop-color="#083843"/></linearGradient>
+ <linearGradient id="ridge" x2=".9" y2=".1"><stop stop-color="#7562c7"/><stop offset="1" stop-color="#31b7b3"/></linearGradient>
+ <clipPath id="frame"><rect width="960" height="102" rx="17"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+ <rect width="960" height="102" fill="url(#night)"/>
+ <circle cx="616" cy="75" r="61" fill="#8b92ff" opacity=".1"/><circle cx="616" cy="75" r="46" fill="#b8ddff" opacity=".15"/>
+ <circle cx="616" cy="75" r="31" fill="#ffdfac"/>
+ <path d="M409 102l85-37 23 8 39-34 39 34 16-5 65-47 68 58 80-8 54 31" fill="url(#ridge)"/>
+ <path fill="#dfeeff" d="M529 63l27-24 22 19-17-6-4 7-4-9zM643 45l33-24 29 25-25-12-5 8-3-10z"/>
+ <path d="M416 102l105-21 18 3 34-9 71 14 64-33 66 27 84-31 81 50" fill="#163455"/>
+ <path d="M541 102l47-9 24 3 37-11 40 6 37-17 61 22 73-30 100 27v9" fill="#0c1e37"/>
+ <path fill="#e8fcff" d="m516 17 2 6 5 2-5 2-2 6-2-6-5-2 5-2zm121-8 1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+ <g fill="#c0f9f6"><circle cx="480" cy="42" r="1.7"/><circle cx="552" cy="15" r="1.3"/><circle cx="582" cy="26" r="1.6"/><circle cx="703" cy="18" r="1.4"/></g>
+ <g stroke="#10192e" stroke-width="3">
+  <circle cx="40" cy="51" r="15" fill="#63edde"/><circle cx="59" cy="51" r="15" fill="#91a5ff"/><circle cx="78" cy="51" r="15" fill="#f2a5c6"/>
+ </g>
+ <rect x="732" y="23" width="205" height="56" rx="13" fill="#8ff5e0"/>
+ <path fill="none" stroke="#072d38" stroke-width="2.8" stroke-linecap="round" d="M894 59l15-15m-14 0h14v14"/>
+ <g font-family="Arial,Helvetica,sans-serif">
+  <text x="113" y="46" font-size="25" font-weight="700" fill="white">Explore all 65 themes</text>
+  <text x="113" y="71" font-size="16" fill="#d6dcf5">28 panoramas · No sign-in required</text>
+  <text x="758" y="58" font-size="20" font-weight="700" fill="#072d38">Try live demo</text>
+ </g>
+</g></svg>

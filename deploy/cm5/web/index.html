@@ -1,0 +1,343 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CM5 Camera Controls</title><script>(()=>{try{const q=new URLSearchParams(location.search),fromUrl=q.get('theme'),t=['auto','dark','light'].includes(fromUrl)?fromUrl:localStorage.getItem('camera-overview-theme-v1');document.documentElement.dataset.theme=['auto','dark','light'].includes(t)?t:'auto'}catch(_){document.documentElement.dataset.theme='auto'}})();</script><link rel="icon" href="/app-icon.svg"><style>
+:root{color-scheme:dark;--bg:#061014;--panel:#10232b;--line:#29434e;--ink:#eef8fa;--mint:#35efbe}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui}main{max-width:1500px;padding:20px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:24px}h2{font-size:18px;margin-top:0}small,.muted{color:#a5bbc5;font-size:14px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}.card{background:var(--panel);padding:18px;border:1px solid var(--line);border-radius:18px;margin-bottom:14px}.stage{position:relative;background:black;aspect-ratio:16/9;display:grid;place-items:center;border-radius:14px;overflow:hidden}.stage img{width:100%;height:100%;object-fit:contain;position:absolute}.stage:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button,select,input{font:inherit}button,select{background:#16313b;color:var(--ink);border:1px solid #3d5a68;border-radius:10px;padding:11px;min-height:44px}button{cursor:pointer}button:hover{border-color:var(--mint)}button:disabled{opacity:.4;cursor:default}.primary{color:var(--mint)}label{display:block;margin:12px 0 6px}input[type=range]{width:100%;accent-color:var(--mint)}input[type=number]{width:100%;padding:8px;background:#061014;color:white;border:1px solid #405663;border-radius:7px}input[type=color]{width:70px;height:44px}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px auto}.pad button:first-child{grid-column:2}.pad button:last-child{grid-column:2}.pad .left{grid-column:1}.status{color:var(--mint)}#error{color:#ffb3a9;min-height:24px}.overlay{display:none;position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#071018d9;padding:8px;border-radius:12px}.stage:fullscreen .overlay{display:flex;gap:6px}.badge{position:absolute;top:12px;right:12px;background:#081922df;padding:7px 12px;border-radius:9px;color:var(--mint);font-size:14px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:8px}.settings label{font-size:14px}.preset-head{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:14px}.preset-head h3{margin:0;font-size:14px}.positions{display:grid;gap:8px;margin-top:10px}.position{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;border:1px solid #284653;background:#0b1d24;border-radius:12px;padding:8px}.position strong,.position small{display:block}.position small{color:#a5bbc5;font-size:11px}.position button{min-height:38px;padding:7px 9px}.position .delete{color:#ff9ba8}.health-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.health-grid span{display:block;color:#a5bbc5;font-size:11px;text-transform:uppercase}.health-grid strong{display:block;margin-top:3px;font-size:14px}.health-note{color:#a5bbc5;font-size:12px;line-height:1.45}.health-card[data-stale=true]{border-color:#a36c42}.health-warning{color:#ffd195;white-space:pre-line}.network-link-card{margin:10px 0 12px;padding:10px;border:1px solid rgba(53,239,190,.28);border-radius:14px;background:linear-gradient(135deg,rgba(53,239,190,.10),rgba(117,157,255,.08));display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}.network-link-icon{width:42px;height:34px;display:flex;align-items:flex-end;gap:3px;justify-content:center}.network-link-icon.wifi span{width:6px;border-radius:6px;background:#41606b;animation:wifiPulse 1.7s ease-in-out infinite}.network-link-icon.wifi span:nth-child(1){height:9px}.network-link-icon.wifi span:nth-child(2){height:15px;animation-delay:.12s}.network-link-icon.wifi span:nth-child(3){height:22px;animation-delay:.24s}.network-link-icon.wifi span:nth-child(4){height:29px;animation-delay:.36s}.network-link-icon.wifi[data-bars="1"] span:nth-child(-n+1),.network-link-icon.wifi[data-bars="2"] span:nth-child(-n+2),.network-link-icon.wifi[data-bars="3"] span:nth-child(-n+3),.network-link-icon.wifi[data-bars="4"] span:nth-child(-n+4){background:var(--mint);box-shadow:0 0 12px rgba(53,239,190,.45)}.network-link-icon.ethernet{align-items:center}.network-link-icon.ethernet::before{content:"↔";font-size:22px;font-weight:900;color:var(--mint);border:2px solid var(--mint);border-radius:10px;padding:2px 7px;box-shadow:0 0 14px rgba(53,239,190,.28);animation:etherPulse 1.8s ease-in-out infinite}.network-link-title{font-weight:800;color:var(--ink)}.network-link-detail{color:#a5bbc5;font-size:12px}.network-link-meta{color:var(--mint);font-size:12px;font-weight:800;margin-top:2px}@keyframes wifiPulse{0%,100%{transform:scaleY(.82);opacity:.72}50%{transform:scaleY(1);opacity:1}}@keyframes etherPulse{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}summary{cursor:pointer;min-height:36px}output{float:right;color:var(--mint)}@media(max-width:850px){.workspace{grid-template-columns:1fr}main{padding:12px}header{align-items:start}.settings{grid-template-columns:1fr 1fr}}
+
+#stage canvas{width:100%;height:100%;object-fit:contain;position:absolute}#stage img[hidden],#stage canvas[hidden],.save-view-form[hidden]{display:none!important}.save-view-form{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px}.save-view-form input{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+/* Shared manual controls: video remains untouched; only controls enter fullscreen. */
+#stage .overlay{background:transparent!important;border:0!important;padding:0;width:min(340px,calc(100% - 24px));max-height:calc(100% - 24px);flex-direction:column;align-items:center}
+#stage .overlay[hidden],#fullMovePanel[hidden],#fullMoveToggle[hidden]{display:none!important}
+.full-move-panel{width:100%;max-height:calc(100dvh - 90px);overflow:auto;padding:8px;border-radius:14px;background:transparent}
+.full-move-panel .pad{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,44px);max-width:230px;margin:0 auto 8px}
+.full-move-panel .pad button{padding:6px;min-height:44px;font-weight:700}
+.full-move-toolbar,.saved-view-row{display:flex;align-items:center;justify-content:center;gap:8px}
+.saved-view-row{margin-top:10px}.saved-view-row select{min-width:0;flex:1;width:100%}
+.full-move-panel .saved-view-row{margin:0}.full-move-panel .muted{margin:8px 0 0;text-align:center;font-size:12px;text-shadow:0 1px 3px var(--bg)}
+#fullMoveToggle[aria-expanded="true"]{border-color:var(--mint);color:var(--mint)}
+/* Capture controls exist only inside the fullscreen overlay. */
+#stage .full-move-toolbar{flex-wrap:wrap;width:max-content;max-width:calc(100vw - 24px)}
+#stage .full-move-toolbar button{font:400 16px system-ui;text-transform:none;letter-spacing:normal;white-space:nowrap}
+#stage .fullscreen-photo{display:inline-flex;align-items:center;justify-content:center}
+#stage .fullscreen-record span{color:#dc3d55}
+#stage .fullscreen-record[aria-pressed="true"]{border-color:#dc3d55}
+#stage .fullscreen-capture-status{font:400 13px system-ui;color:var(--ink);background:var(--panel);border-radius:8px;padding:4px 8px;text-align:center}
+#stage .fullscreen-capture-status:empty{display:none}
+
+@media(max-height:450px){.full-move-panel .pad{grid-template-rows:repeat(3,36px)}.full-move-panel .pad button{min-height:36px}}
+
+/* cm5-theme-forward-fix */
+:root[data-theme="light"]{color-scheme:light;--bg:#eef5f7;--panel:#fff;--line:#c9d7dd;--ink:#18303a;--mint:#08755e}
+:root[data-theme="light"] body{background:#eef5f7;color:#18303a}
+:root[data-theme="light"] .card{background:#fff!important;color:#18303a!important;border-color:#bfd1d8!important;box-shadow:none!important}
+:root[data-theme="light"] small,:root[data-theme="light"] .muted,:root[data-theme="light"] .position small,:root[data-theme="light"] .health-grid span,:root[data-theme="light"] .health-note,:root[data-theme="light"] .network-link-detail{color:#58717c!important}
+:root[data-theme="light"] h1,:root[data-theme="light"] h2,:root[data-theme="light"] h3,:root[data-theme="light"] summary,:root[data-theme="light"] .health-grid strong,:root[data-theme="light"] .network-link-title{color:#18303a!important}
+:root[data-theme="light"] button,:root[data-theme="light"] select,:root[data-theme="light"] input[type=number]{background:#f7fafb!important;color:#18303a!important;border-color:#b9ccd4!important}
+:root[data-theme="light"] .position{background:#f7fafb!important;border-color:#c9d7dd!important}
+:root[data-theme="light"] .primary,:root[data-theme="light"] .status,:root[data-theme="light"] output{color:#08755e!important}
+:root[data-theme="light"] .badge{background:#e7f5f1!important;color:#08755e!important;border:1px solid #a9d8cc!important}
+:root[data-theme="light"] .overlay{background:#ffffffdf!important;border:1px solid #bfd1d8!important}
+:root[data-theme="light"] .health-card[data-stale=true]{border-color:#e4bd73!important}
+:root[data-theme="light"] .health-warning{color:#8a5a00!important}
+@media(prefers-color-scheme:light){
+:root[data-theme="auto"]{color-scheme:light;--bg:#eef5f7;--panel:#fff;--line:#c9d7dd;--ink:#18303a;--mint:#08755e}
+:root[data-theme="auto"] body{background:#eef5f7;color:#18303a}
+:root[data-theme="auto"] .card{background:#fff!important;color:#18303a!important;border-color:#bfd1d8!important;box-shadow:none!important}
+:root[data-theme="auto"] small,:root[data-theme="auto"] .muted,:root[data-theme="auto"] .position small,:root[data-theme="auto"] .health-grid span,:root[data-theme="auto"] .health-note,:root[data-theme="auto"] .network-link-detail{color:#58717c!important}
+:root[data-theme="auto"] h1,:root[data-theme="auto"] h2,:root[data-theme="auto"] h3,:root[data-theme="auto"] summary,:root[data-theme="auto"] .health-grid strong,:root[data-theme="auto"] .network-link-title{color:#18303a!important}
+:root[data-theme="auto"] button,:root[data-theme="auto"] select,:root[data-theme="auto"] input[type=number]{background:#f7fafb!important;color:#18303a!important;border-color:#b9ccd4!important}
+:root[data-theme="auto"] .position{background:#f7fafb!important;border-color:#c9d7dd!important}
+:root[data-theme="auto"] .primary,:root[data-theme="auto"] .status,:root[data-theme="auto"] output{color:#08755e!important}
+:root[data-theme="auto"] .badge{background:#e7f5f1!important;color:#08755e!important;border:1px solid #a9d8cc!important}
+:root[data-theme="auto"] .overlay{background:#ffffffdf!important;border:1px solid #bfd1d8!important}
+:root[data-theme="auto"] .health-card[data-stale=true]{border-color:#e4bd73!important}
+:root[data-theme="auto"] .health-warning{color:#8a5a00!important}
+}
+</style></head><body><main><header><div><h1>CM5 · Camera controls</h1><p class="muted">Direct live video · manual pan & tilt</p></div><span id="status" role="status">Connecting…</span></header><p id="error" role="alert"></p><div class="workspace"><section><div class="card"><div class="stage" id="stage"><span id="empty">Connecting to camera…</span><img id="video" alt="Live CM5 camera"><span class="badge" id="rate">Measuring stream…</span><div class="overlay"><button data-step="-1,0" aria-label="Pan left">←</button><button data-step="0,-1" aria-label="Tilt up">↑</button><button data-center>Return to center</button><button data-step="0,1" aria-label="Tilt down">↓</button><button data-step="1,0" aria-label="Pan right">→</button><button id="exit">Exit full screen</button></div></div><div class="toolbar"><button id="live" class="primary">Pause live</button><button id="still">Refresh still</button><button id="download">Save photo</button><button id="full">Full screen video</button></div><p class="muted" id="videoInfo">Continuous MJPEG stream; delivered speed depends on the camera and Wi-Fi.</p></div><div class="card"><h2>Video settings</h2><div class="settings"><label for="resolution">Resolution<select id="resolution" style="width:100%"></select></label><label for="fps">Target FPS <output id="fpsValue">60</output><input id="fps" type="range" min="1" max="60" value="60"></label></div><p class="muted" id="modeHint">Loading camera modes…</p><button id="saveVideo" class="primary" disabled>Apply video settings</button><details><summary>Advanced image & movement settings</summary><p class="muted">Video changes restart capture briefly. s’s safe bounds.</p><div class="settings" id="settings"></div><button id="save">Save settings</button></details></div></section><aside><div class="card"><h2>Move camera</h2><label for="moveStep">Movement size</label><select id="moveStep"><option value="10">Fine</option><option value="25" selected>Normal</option><option value="50">Fast</option></select><p class="muted">Tap to nudge · hold an arrow to keep moving · release to stop issuing moves.</p><label for="pan">Pan · current position <output id="panValue">—</output></label><input id="pan" type="range" min="0" max="1000"><label for="panDirect">Exact pan command (0–1000)</label><div class="toolbar"><input id="panDirect" type="number" min="0" max="1000" step="1" inputmode="numeric"><button id="applyPan" class="primary">Move to value</button></div><p class="muted" id="panCenterInfo">Center · checking saved pan and tilt…</p><button id="setPanCenter">Set current pan and tilt as center</button><label for="tilt">Tilt · Y <output id="tiltValue">—</output></label><input id="tilt" type="range" min="250" max="750"><div class="pad"><button data-step="0,-1" aria-label="Tilt up">↑</button><button class="left" data-step="-1,0" aria-label="Pan left">←</button><button data-center>Return to center</button><button data-step="1,0" aria-label="Pan right">→</button><button data-step="0,1" aria-label="Tilt down">↓</button></div><div class="preset-head"><h3>Saved views</h3><button id="savePosition" class="primary">＋ Save current</button></div><div id="positions" class="positions"><p class="muted">Move the camera, then save the view here.</p></div><p class="muted">Positions update when the T5 knob moves the camera. No enable button required.</p><p class="muted">Manual only · automatic tracking remains off.</p></div><div class="card"><h2>Pixy status LED</h2><label for="color">Color</label><input id="color" type="color" value="#35efbe"><label for="brightness">Brightness <output id="brightnessValue">100%</output></label><input id="brightness" type="range" min="0" max="100" value="100"><div class="toolbar"><button id="led">Apply / On</button><button id="ledOff">Off</button></div></div><div class="card"><h2>Device</h2><p id="device" class="muted">Checking Pixy…</p><p class="muted">The camera and controls run on this CM5. No UNO Q or Pi 4 relay required.</p></div><div class="card health-card" id="deviceHealth" data-stale="true"><h2>Device health · live</h2><div id="networkLink" class="network-link-card"><div id="networkIcon" class="network-link-icon wifi" data-bars="0"><span></span><span></span><span></span><span></span></div><div><div id="networkTitle" class="network-link-title">Network link · checking</div><div id="networkDetail" class="network-link-detail">Detecting Wi‑Fi or Ethernet…</div><div id="networkMeta" class="network-link-meta"></div></div></div><div class="health-grid"><div><span>CPU utilization</span><strong id="healthCpu">—</strong></div><div><span>CPU temperature</span><strong id="healthTemp">—</strong></div><div><span>RAM used / total</span><strong id="healthRam">—</strong></div><div><span>Storage used / total</span><strong id="healthDisk">—</strong></div></div><p class="health-note" id="healthNote">Connecting to device health…</p><p class="health-note health-warning" id="healthWarning"></p><details><summary id="healthViewers">Active viewers · —</summary><p class="health-note" id="healthViewerDetails">Browser sessions currently viewing this CM5.</p></details><details><summary>Bottlenecks & service status</summary><pre class="health-note" id="healthServices">Loading…</pre></details></div></aside></div></main><script src="/preview_player.js"></script><script src="/live_stream.js?v=20261020-controls"></script><link rel="stylesheet" href="/media_zoom.css?v=20261028"><script src="/media_zoom.js?v=20261028"></script><script src="/fullscreen_capture.js?v=20261028"></script><script>
+(()=>{'use strict';const $=id=>document.getElementById(id);let state=null,busy=false,polling=false,live=true,editing=false,streamTimer=0,retired=false,pendingMove=null,held=null,holdTimer=0,moveEpoch=0;
+const labels={pan_min:'Pan command minimum (0–1000)',pan_max:'Pan command maximum (0–1000)',tilt_min:'Tilt minimum',tilt_max:'Tilt maximum',step:'Movement increment',pan_direction:'Horizontal direction (-1 / 1)',tilt_direction:'Vertical direction (-1 / 1)',jpeg_quality:'JPEG quality (70-95)',sharpening:'Sharpening (0 / 1)'};
+const viewDefault={cameraRotation:0,mirrorHorizontal:false,mirrorVertical:false,fitMode:'contain'},video=$('video'),stage=$('stage');let viewProfile={...viewDefault};
+const previewCanvas=document.createElement('canvas');previewCanvas.id='previewCanvas';previewCanvas.hidden=true;previewCanvas.setAttribute('role','img');previewCanvas.setAttribute('aria-label','Live camera preview');video.after(previewCanvas);let previewPlayer=null,previewSize='',previewHasFrame=false;
+const requestedMotionCameraId=new URLSearchParams(location.search).get('camera')||'';
+let positionsSignature=null;
+function motionCameraId(){return requestedMotionCameraId||state?.cameraId||''}
+function motionSupported(){return state?.connected===true&&state?.capabilities?.panTilt===true&&(!requestedMotionCameraId||state.cameraId===requestedMotionCameraId)}
+function centerPosition(value=state){const settings=value?.settings||{},min=Number.isInteger(settings.tilt_min)?settings.tilt_min:250,max=Number.isInteger(settings.tilt_max)?settings.tilt_max:750,panMin=Number.isInteger(settings.pan_min)?settings.pan_min:0,panMax=Number.isInteger(settings.pan_max)?settings.pan_max:1000;return{pan:Number.isInteger(value?.panCenter)?Math.max(panMin,Math.min(panMax,value.panCenter)):null,tilt:Number.isInteger(value?.tiltCenter)?value.tiltCenter:Math.floor((min+max)/2)}}
+function actionPosition(body,value=state){if(body?.action==='go_pan_center')return centerPosition(value);if(body?.action==='go_position'){const view=value?.positions?.find(item=>item.id===body.id);return view?{pan:view.pan,tilt:view.tilt}:null}return body?.action==='move'?{pan:body.pan,tilt:body.tilt}:null}
+function setupMovementUi(){
+ const overlay=stage.querySelector('.overlay');
+ overlay.innerHTML='<section id="fullMovePanel" class="full-move-panel" aria-label="Move camera" hidden><div class="pad"><button data-step="0,-1" aria-label="Tilt up">↑</button><button class="left" data-step="-1,0" aria-label="Pan left">←</button><button data-center>Center</button><button data-step="1,0" aria-label="Pan right">→</button><button data-step="0,1" aria-label="Tilt down">↓</button></div><div class="saved-view-row"><select id="fullSavedPosition" data-position-select aria-label="Saved camera view"><option value="">Choose a saved view…</option></select><button data-go-selected="fullSavedPosition" class="primary">Go</button></div><p class="muted" id="fullMoveStatus" role="status" aria-live="polite">Connecting to camera controls…</p></section><div class="full-move-toolbar"><button id="fullMoveToggle" aria-expanded="false" aria-controls="fullMovePanel" hidden>Move</button><button id="exit">Exit full screen</button></div>';
+ const row=document.createElement('div');row.className='saved-view-row';
+ row.innerHTML='<select id="savedPosition" data-position-select aria-label="Saved camera view"><option value="">Choose a saved view…</option></select><button id="goSavedPosition" data-go-selected="savedPosition" class="primary">Go</button>';
+ $('positions').before(row);
+ $('fullMoveToggle').onclick=()=>{const open=$('fullMovePanel').hidden&&motionSupported();$('fullMovePanel').hidden=!open;$('fullMoveToggle').setAttribute('aria-expanded',String(open));if(open)health();else cancelMovement()};
+ document.querySelectorAll('[data-go-selected]').forEach(button=>button.onclick=()=>{const id=$(button.dataset.goSelected).value;if(id)command({action:'go_position',id})});
+ document.querySelectorAll('[data-position-select]').forEach(select=>select.onchange=()=>{document.querySelectorAll('[data-position-select]').forEach(other=>{other.value=select.value});availability()});
+ const fullscreenChanged=()=>{cancelMovement();if(document.fullscreenElement!==stage&&!stage.classList?.contains('fullscreen-fallback')){$('fullMovePanel').hidden=true;$('fullMoveToggle').setAttribute('aria-expanded','false')}applyViewProfile()};
+ document.addEventListener('fullscreenchange',fullscreenChanged);document.addEventListener('camera-fullscreenchange',fullscreenChanged);
+}
+function renderSavedSelectors(items){
+ for(const select of document.querySelectorAll('[data-position-select]')){
+  const selected=select.value,signature=JSON.stringify(items.map(item=>[item.id,item.name]));
+  if(select.dataset.positions===signature)continue;
+  select.replaceChildren(new Option('Choose a saved view…',''));
+  for(const item of items)select.add(new Option(item.name,item.id));
+  select.value=items.some(item=>item.id===selected)?selected:'';
+  select.dataset.positions=signature;
+ }
+}
+setupMovementUi();
+window.setupFullscreenCapture(stage);
+window.setupFullscreenToolbar(stage);
+const zoomIdentity=new URLSearchParams(location.search).get('camera-page')||new URLSearchParams(location.search).get('camera')||'primary';
+const fullscreenZoom=window.setupFullscreenZoom(stage,{
+ key:'live:camera|'+zoomIdentity,label:'Camera view',elements:[video,previewCanvas],onCloseMovement:cancelMovement,
+ getMedia:()=>previewCanvas.hidden?video:previewCanvas,
+ getDimensions:()=>{const surface=previewCanvas.hidden?video:previewCanvas,w=surface===previewCanvas?surface.width:surface.naturalWidth,h=surface===previewCanvas?surface.height:surface.naturalHeight;return [90,270].includes(normalizedAngle(viewProfile.cameraRotation))?{width:h,height:w}:{width:w,height:h}},
+ fitMode:()=>viewProfile.fitMode||'contain'
+});
+function addOrientationPanel(){const host=document.querySelector('.workspace>section');if(!host)return;const panel=document.createElement('div');panel.className='card';panel.innerHTML='<h2>Camera orientation</h2><p class="muted">Saved to this physical camera and applied to live video, still previews, full screen, and Command Center embeds.</p><div class="toolbar"><button data-view-angle="-90">↺ Left 90°</button><button data-view-angle="0" class="primary">0° Reset</button><button data-view-angle="90">Right 90° ↻</button><button data-view-angle="180">↻ 180°</button></div><div class="settings"><label>Exact degrees<input id="viewDegrees" type="number" min="-359" max="359" step="1" value="0"></label><label>Frame fit<select id="viewFit"><option value="contain">Full image</option><option value="cover">Fill frame</option></select></label><label><input id="viewMirrorH" type="checkbox"> Mirror left/right</label><label><input id="viewMirrorV" type="checkbox"> Flip top/bottom</label></div><button id="viewApply" class="primary">Apply orientation</button><p class="muted" id="viewStatus">Loading saved orientation…</p>';host.append(panel);panel.querySelectorAll('[data-view-angle]').forEach(button=>button.onclick=()=>saveViewProfile({cameraRotation:Number(button.dataset.viewAngle)}));$('viewApply').onclick=()=>saveViewProfile({cameraRotation:Number($('viewDegrees').value),fitMode:$('viewFit').value,mirrorHorizontal:$('viewMirrorH').checked,mirrorVertical:$('viewMirrorV').checked});$('viewDegrees').onkeydown=e=>{if(e.key==='Enter')$('viewApply').click()};$('viewFit').onchange=()=>$('viewApply').click();$('viewMirrorH').onchange=()=>$('viewApply').click();$('viewMirrorV').onchange=()=>$('viewApply').click()}
+function normalizedAngle(value){return ((Number(value)||0)%360+360)%360}
+function renderViewProfile(){if($('viewDegrees')){$('viewDegrees').value=String(viewProfile.cameraRotation||0);$('viewMirrorH').checked=!!viewProfile.mirrorHorizontal;$('viewMirrorV').checked=!!viewProfile.mirrorVertical;$('viewFit').value=viewProfile.fitMode||'contain';document.querySelectorAll('[data-view-angle]').forEach(button=>button.classList.toggle('primary',Number(button.dataset.viewAngle)===Number(viewProfile.cameraRotation||0)));$('viewStatus').textContent='Ready · '+(viewProfile.cameraLabel||viewProfile.cameraId||'active camera')+' · '+(viewProfile.cameraRotation||0)+'°'}}
+const previewStyleCache=new WeakMap();
+function setPreviewStyle(element,name,value,priority=''){let cache=previewStyleCache.get(element);if(!cache){cache=new Map();previewStyleCache.set(element,cache)}const previous=cache.get(name);if(previous?.value===value&&previous.priority===priority&&previous.rendered===element.style.getPropertyValue(name))return;element.style.setProperty(name,value,priority);cache.set(name,{value,priority,rendered:element.style.getPropertyValue(name)})}
+function applyViewProfile(){
+ const angle=Number(viewProfile.cameraRotation)||0,quarter=[90,270].includes(normalizedAngle(angle)),surface=!previewCanvas.hidden?previewCanvas:video,naturalW=Math.max(2,surface===previewCanvas?previewCanvas.width:(video.naturalWidth||state?.settings?.width||16)),naturalH=Math.max(2,surface===previewCanvas?previewCanvas.height:(video.naturalHeight||state?.settings?.height||9)),aspect=naturalW/naturalH;
+ setPreviewStyle(stage,'aspect-ratio',String(quarter?1/aspect:aspect));
+ const transform=angle||viewProfile.mirrorHorizontal||viewProfile.mirrorVertical?(quarter?'translate(-50%,-50%) ':'')+'rotate('+angle+'deg) scale('+(viewProfile.mirrorHorizontal?-1:1)+','+(viewProfile.mirrorVertical?-1:1)+')':'none';
+ for(const element of [video,previewCanvas]){for(const [name,value] of Object.entries({position:'absolute',inset:'auto',left:quarter?'50%':'0',top:quarter?'50%':'0',width:quarter?stage.clientHeight+'px':'100%',height:quarter?stage.clientWidth+'px':'100%','object-fit':viewProfile.fitMode==='cover'?'cover':'contain',transform}))setPreviewStyle(element,name,value,'important');element.dataset.cameraId=viewProfile.cameraId||video.dataset.cameraId||''}
+ fullscreenZoom?.refresh();
+}
+if(typeof ResizeObserver==='function')new ResizeObserver(()=>applyViewProfile()).observe(stage);
+let profileReadSequence=0,profileWriteSequence=0,profileSaving=false;
+function profileCameraId(){return requestedMotionCameraId||state?.cameraId||viewProfile.cameraId||''}
+async function loadViewProfile(requested=profileCameraId()){
+ if(retired||document.hidden||profileSaving)return false;
+ const sequence=++profileReadSequence,write=profileWriteSequence;
+ try{
+  const r=await fetch('/monitor/profile?camera='+encodeURIComponent(requested)+'&t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(2500)});
+  if(!r.ok)throw Error();const value=await r.json();
+  if(sequence!==profileReadSequence||write!==profileWriteSequence||profileSaving||retired||requested&&value.cameraId!==requested)return false;
+  if(!Number.isFinite(value.cameraRotation))throw Error('Invalid orientation');
+  viewProfile={...viewDefault,...value};renderViewProfile();applyViewProfile();return true
+ }catch(_){if($('viewStatus'))$('viewStatus').textContent='Orientation unavailable · retaining last saved view';return false}
+}
+async function initialPreview(){if(retired)return;if(await loadViewProfile()){start();return}setTimeout(initialPreview,1500)}
+async function saveViewProfile(patch){try{const write=++profileWriteSequence;profileReadSequence++;profileSaving=true;if('cameraRotation'in patch){const n=Number(patch.cameraRotation);if(!Number.isFinite(n)||n<-359||n>359)throw Error('Enter -359° to 359°.');patch.cameraRotation=n}if(patch.fitMode&&!['contain','cover'].includes(patch.fitMode))throw Error('Choose Full image or Fill frame.');$('viewStatus').textContent='Saving orientation…';const body={cameraId:viewProfile.cameraId,...patch},r=await fetch('/view/settings',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(3500)}),s=await r.json();if(!r.ok)throw Error(s.error||'Save failed');if(write!==profileWriteSequence)return;viewProfile={...viewDefault,...s};renderViewProfile();applyViewProfile();$('viewStatus').textContent='Saved · applies on every CM5 view'}catch(e){$('viewStatus').textContent=e.message}finally{profileSaving=false}}
+function availability(){const ready=motionSupported();document.querySelectorAll('[data-step],[data-center],#pan,#tilt').forEach(e=>e.disabled=!ready);document.querySelectorAll('#panDirect,#applyPan,#setPanCenter,.position [data-go],.position [data-delete],#savePosition,#confirmSaveView').forEach(e=>e.disabled=!ready||busy);document.querySelectorAll('#led,#ledOff').forEach(e=>e.disabled=!state?.connected||busy);document.querySelectorAll('[data-go-selected]').forEach(e=>e.disabled=!ready||busy||!$(e.dataset.goSelected).value);document.querySelectorAll('[data-position-select]').forEach(e=>e.disabled=!ready);$('pan').closest('.card').hidden=!ready;$('fullMoveToggle').hidden=!ready;if(!ready){$('fullMovePanel').hidden=true;$('fullMoveToggle').setAttribute('aria-expanded','false');cancelMovement()}$('fullMoveStatus').textContent=$('error').textContent||(busy?'Updating camera…':ready?'Ready · '+(state.positions?.length||0)+' saved location(s)':'Movement unavailable for this camera')}
+async function command(body){
+ if(retired||document.hidden){cancelMovement();return}
+ if(['move','go_pan_center','go_position','save_position','delete_position','set_center','set_pan_center'].includes(body.action)&&!motionSupported()){cancelMovement();return}
+ body=['go_pan_center','set_center','set_pan_center'].includes(body.action)?{action:body.action,cameraId:motionCameraId()}:{...body,cameraId:motionCameraId()};
+ if(busy){if(body.action==='go_pan_center'||body.action==='go_position'){pendingAction=body;pendingMove=null;releaseHold()}return}busy=true;inflightMove=actionPosition(body);availability();$('error').textContent='';
+ try{
+  if(['save_position','delete_position','set_center','set_pan_center'].includes(body.action))moveEpoch++;
+  const r=await fetch('/controls/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)});
+  const s=await r.json();if(!r.ok){const error=Error(s.error||'Command failed');error.safeBusy=s.code==='controller_busy'&&s.executed===false&&s.retryable===true;throw error}
+   if(body.action==='move'||body.action==='go_position'||body.action==='go_pan_center'){moveEpoch++;const target=actionPosition(body,{...state,...s,settings:s.settings||state?.settings});state={...state,...s,pan:Number.isInteger(s.pan)?s.pan:target?.pan,tilt:Number.isInteger(s.tilt)?s.tilt:target?.tilt,positions:s.positions||state?.positions||[]};renderPosition();renderPositions()}if(body.action==='set_center'||body.action==='set_pan_center'){moveEpoch++;state={...state,panCenter:s.panCenter,tiltCenter:s.tiltCenter,centerSaved:s.centerSaved===true};renderPanCenter()}
+  if(body.action==='save_position'||body.action==='delete_position'){state={...state,positions:s.positions||[]};renderPositions()}
+   if(body.action==='settings')$('error').textContent='Settings saved. Pan will not move until you command it.'
+ }catch(e){cancelMovement();$('error').textContent=e.safeBusy?'Controls busy · no movement was sent. Please try again.':e.message+' — check the camera position before trying again.'}
+ finally{busy=false;inflightMove=null;if(retired||document.hidden)cancelMovement();availability();if(pendingAction){const next=pendingAction;pendingAction=null;pendingMove=null;command(next)}else if(pendingMove){const next=pendingMove;pendingMove=null;move(next.pan,next.tilt)}else if(held){holdTimer=setTimeout(()=>{if(held)step(...held)},100)}}
+}
+function renderPanCenter(){if($('panCenterInfo')){const target=centerPosition(),position='X '+(target.pan??'capturing current position…')+' · Y '+target.tilt;$('panCenterInfo').textContent=state?.centerSaved===true?'Saved center · '+position+' · restored when the controller starts, including after reboot.':'Center · '+position+' · uses startup pan and the safe tilt midpoint until you save both axes.'}}function renderPosition(){if(!state)return;if(!editing){for(const k of ['pan','tilt']){$(k).value=state[k];$(k+'Value').textContent=state[k]??'—'}}if(document.activeElement!==$('panDirect'))$('panDirect').value=state.pan??'';renderPanCenter()}
+function renderPositions(){const box=$('positions'),items=state?.positions||[];renderSavedSelectors(items);const signature=JSON.stringify(items);if(signature===positionsSignature)return;positionsSignature=signature;if(!items.length){box.innerHTML='<p class="muted">Move the camera, then save the view here.</p>';return}box.innerHTML=items.map(p=>`<div class="position"><span><strong>${escapeHtml(p.name)}</strong><small>X ${p.pan} · Y ${p.tilt}</small></span><button data-go="${p.id}" class="primary">Go</button><button data-delete="${p.id}" class="delete" aria-label="Delete ${escapeHtml(p.name)}">×</button></div>`).join('');box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>command({action:'go_position',id:b.dataset.go}));box.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>command({action:'delete_position',id:b.dataset.delete}))}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let inflightMove=null,pendingAction=null;
+function releaseHold(){held=null;clearTimeout(holdTimer)}
+function cancelMovement(){pendingAction=null;pendingMove=null;releaseHold()}
+function move(pan,tilt){
+ if(!motionSupported()||retired||document.hidden)return;
+ pan=Math.max(state.settings.pan_min,Math.min(state.settings.pan_max,Math.round(pan)));
+ tilt=Math.max(state.settings.tilt_min,Math.min(state.settings.tilt_max,Math.round(tilt)));
+ if(busy){pendingMove={pan,tilt,at:performance.now()};return}
+ moveEpoch++;command({action:'move',pan,tilt});
+}
+function step(x,y){if(state){const base=pendingMove||actionPosition(pendingAction)||inflightMove||state,amount=+$('moveStep').value;if(!Number.isInteger(base.pan)||!Number.isInteger(base.tilt))return;move(base.pan+x*amount*state.settings.pan_direction,base.tilt+y*amount*state.settings.tilt_direction)}}
+document.querySelectorAll('[data-step]').forEach(b=>{
+ b.style.touchAction='none';
+ b.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();releaseHold();held=b.dataset.step.split(',').map(Number);b.setPointerCapture(e.pointerId);step(...held)};
+ b.onpointerup=releaseHold;b.onpointercancel=releaseHold;b.onlostpointercapture=releaseHold;
+ b.onclick=e=>{if(e.detail===0)step(...b.dataset.step.split(',').map(Number))}
+});
+window.addEventListener('blur',cancelMovement);
+document.querySelectorAll('[data-center]').forEach(b=>{b.setAttribute('aria-label','Return pan and tilt to center');b.title='Return both axes to center';b.onclick=()=>{releaseHold();pendingMove=null;command({action:'go_pan_center'})}});$('setPanCenter').onclick=()=>{cancelMovement();command({action:'set_center'})};$('applyPan').onclick=()=>{const value=Number($('panDirect').value);if(!Number.isInteger(value)||value<0||value>1000){$('error').textContent='Pan must be a whole number from 0 to 1000.';return}if(!state?.connected)return;command({action:'move',pan:value,tilt:Math.max(state.settings.tilt_min,Math.min(state.settings.tilt_max,state.tilt))})};
+let savedViewDraft=null;
+function setupSaveViewForm(){
+ const form=document.createElement('form');form.id='saveViewForm';form.className='save-view-form';form.hidden=true;
+ form.innerHTML='<label for="savedViewName">Name this camera view</label><input id="savedViewName" maxlength="48" required autocomplete="off"><p class="muted" id="savedViewCoordinates"></p><div class="toolbar"><button type="submit" id="confirmSaveView" class="primary">Save view</button><button type="button" id="cancelSaveView">Cancel</button></div>';
+ $('positions').before(form);
+ $('cancelSaveView').onclick=()=>{form.hidden=true;savedViewDraft=null;$('savePosition').focus()};
+ form.onsubmit=event=>{event.preventDefault();const name=$('savedViewName').value.trim();if(!name||name.length>48||!savedViewDraft||busy||!motionSupported()||retired||document.hidden)return;const position=savedViewDraft;savedViewDraft=null;form.hidden=true;command({action:'save_position',name,...position});$('savePosition').focus()};
+ form.onkeydown=event=>{if(event.key==='Escape'){event.preventDefault();$('cancelSaveView').click()}};
+}
+function beginSaveView(){
+ if(!motionSupported()||busy||retired||document.hidden||!Number.isInteger(state.pan)||!Number.isInteger(state.tilt))return;
+ cancelMovement();savedViewDraft={pan:state.pan,tilt:state.tilt};
+ $('savedViewName').value='View '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+ $('savedViewCoordinates').textContent='Save X '+savedViewDraft.pan+' · Y '+savedViewDraft.tilt+' · live video continues while you name this view.';
+ $('saveViewForm').hidden=false;$('savedViewName').focus();$('savedViewName').select();
+}
+setupSaveViewForm();
+$('savePosition').onclick=beginSaveView;
+for(const k of ['pan','tilt']){$(k).oninput=()=>{$(k+'Value').textContent=$(k).value;editing=true;move(+$('pan').value,+$('tilt').value)};$(k).onchange=()=>{editing=false;move(+$('pan').value,+$('tilt').value)}}
+function isCameraPreviewOnlySafe(){return typeof isCameraPreviewOnly==='function'&&isCameraPreviewOnly()}
+let efficientPreference='';window.addEventListener('ccc-live-transport',event=>{const value=event.detail,key=value.cameraId+':'+value.enabled+':'+value.available;if(key===efficientPreference)return;efficientPreference=key;if(live&&!retired&&!document.hidden)start()});
+function start(){
+ clearTimeout(streamTimer);if(retired||document.hidden)return;live=true;$('live').textContent='Pause live';loadViewProfile();
+ if(!window.TCameraPreview){$('rate').textContent='Preview player unavailable · reload this page';return}
+ if(!previewPlayer)previewPlayer=new window.CCCLiveStream(previewCanvas,{
+  onState:status=>{if(live&&!retired&&!document.hidden)$('rate').textContent=status==='reconnecting'?'Reconnecting preview…':'Connecting preview…'},
+  onFrame:({width,height,fps})=>{if(!live||retired||document.hidden)return;const changed=previewCanvas.hidden||video.hidden===false||previewSize!==width+'x'+height;previewSize=width+'x'+height;previewCanvas.hidden=false;video.hidden=true;$('empty').hidden=true;if(changed)applyViewProfile();if(fps!==null)$('rate').textContent=fps.toFixed(1)+' FPS · displayed';else if(!previewHasFrame)$('rate').textContent='Live · measuring display rate…';previewHasFrame=true}
+ });
+ previewHasFrame=false;const efficient=window.CCCLiveTransport;previewPlayer.start(efficient?.enabled&&isCameraPreviewOnlySafe()?'/controls/live.mjpg?cameraId='+encodeURIComponent(efficient.cameraId):'/controls/stream.mjpg?t='+Date.now(),efficient?.enabled&&efficient.available?efficient.path:'');
+}
+function stop(suspend=false){clearTimeout(streamTimer);previewPlayer?.stop();if(!suspend){live=false;$('live').textContent='Start live';$('rate').textContent='Paused'}}
+$('video').onload=()=>{if(!live){video.hidden=false;previewCanvas.hidden=true;$('empty').hidden=true}applyViewProfile()};
+$('video').onerror=()=>{if(!live)$('rate').textContent='Still image unavailable · try Refresh still'};
+$('live').onclick=()=>live?stop():start();$('still').onclick=()=>{stop();loadViewProfile();$('video').src='/imx/preview.jpg?t='+Date.now();$('rate').textContent='Loading still image…'};
+$('download').onclick=async()=>{try{const r=await fetch('/imx/save-photo',{method:'POST',cache:'no-store',signal:AbortSignal.timeout(7000)}),s=await r.json();if(!r.ok)throw Error(s.error||'Photo unavailable');$('error').textContent=`Saved ${s.width||'?'} × ${s.height||'?'} CM5 photo · DVR will mirror it automatically.`}catch(e){$('error').textContent=e.message}};
+$('full').onclick=()=>window.enterCameraFullscreen(stage);$('exit').onclick=()=>window.exitCameraFullscreen(stage);
+$('brightness').oninput=()=>{$('brightnessValue').textContent=$('brightness').value+'%'};
+$('led').onclick=()=>{const h=$('color').value,k=+$('brightness').value/100;command({action:'led',r:Math.round(parseInt(h.slice(1,3),16)*k),g:Math.round(parseInt(h.slice(3,5),16)*k),b:Math.round(parseInt(h.slice(5,7),16)*k)})};$('ledOff').onclick=()=>command({action:'led',r:0,g:0,b:0});
+let fpsManual=false,fpsMaximumRequested=false;
+const fpsMaximumButton=document.createElement('button');fpsMaximumButton.id='fpsMaximum';fpsMaximumButton.type='button';fpsMaximumButton.textContent='Use camera maximum';fpsMaximumButton.disabled=true;$('saveVideo').before(fpsMaximumButton);$('fps').step='any';
+fpsMaximumButton.onclick=()=>modeLimit(true);
+function modeLimit(reset=false,savedFps=null){
+ const m=state?.videoModes.find(m=>m.width+'x'+m.height===$('resolution').value);if(!m)return;
+ const maximum=Number(m.maxFps);if(!Number.isFinite(maximum)||maximum<1)return;
+ $('fps').max=String(maximum);$('fps').value=reset?maximum:Math.max(1,Math.min(savedFps??+$('fps').value,maximum));
+ if(reset){fpsManual=false;fpsMaximumRequested=true}
+ $('fpsValue').textContent=Number($('fps').value).toLocaleString(undefined,{maximumFractionDigits:3})+' FPS';
+ fpsMaximumButton.disabled=false;fpsMaximumButton.textContent='Use camera maximum · '+maximum+' FPS';
+ $('modeHint').textContent='Output: '+m.outputWidth+' × '+m.outputHeight+'. Camera maximum: '+maximum+' FPS'+(m.sensorWidth?' · sensor readout '+m.sensorWidth+' × '+m.sensorHeight:'')+'. Lower output resolution does not increase the sensor readout rate. This is the maximum reported by the installed camera driver, not a CCC cap. Delivered FPS is measured separately. Choose a target, then apply to save.';
+}
+$('resolution').onchange=()=>modeLimit(true);$('fps').oninput=()=>{fpsManual=true;fpsMaximumRequested=false;$('fpsValue').textContent=$('fps').value+' FPS'};
+$('saveVideo').onclick=()=>{const [width,height]=$('resolution').value.split('x').map(Number);command({action:'settings',width,height,preview_fps:+$('fps').value,fps_manual:fpsManual,fps_max:fpsMaximumRequested})};
+$('save').onclick=()=>{const body={action:'settings'};Object.keys(labels).forEach(k=>body[k]=k==='startup_pan_opposite'?Number($('set_'+k).checked):+$('set_'+k).value);command(body)};
+
+async function health(){if(polling||retired||document.hidden)return;polling=true;const epoch=moveEpoch;try{const r=await fetch('/controls/state?cameraId='+encodeURIComponent(motionCameraId()),{cache:'no-store',signal:AbortSignal.timeout(3500)});if(!r.ok)throw Error();const fresh=await r.json();if(busy||epoch!==moveEpoch)return;state=fresh;renderPosition();$('status').textContent=state.connected?'● Controls ready':'Camera ready · Pixy pending';$('device').textContent=state.version+' · '+state.camera_program;if(!editing){for(const k of ['pan','tilt']){$(k).min=state.settings[k+'_min'];$(k).max=state.settings[k+'_max'];$(k).value=state[k];$(k+'Value').textContent=state[k]??'—'}}renderPositions();if(!$('resolution').options.length){for(const m of state.videoModes){const o=document.createElement('option');o.value=m.width+'x'+m.height;o.textContent=m.label;$('resolution').append(o)}$('resolution').value=state.settings.width+'x'+state.settings.height;modeLimit(false,state.settings.preview_fps);$('saveVideo').disabled=false}if(!$('settings').children.length){for(const [k,label] of Object.entries(labels)){const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');i.id='set_'+k;i.type='number';i.step='1';i.value=state.settings[k];if(k==='pan_min'||k==='pan_max'){i.min=0;i.max=1000}l.append(i);$('settings').append(l)}const hint=document.createElement('p');hint.className='muted';hint.style.gridColumn='1 / -1';hint.textContent='A saved center keeps both pan and tilt across reboots and is restored when the controller starts. Until you save one, Center uses startup pan and the safe tilt midpoint. Pan commands stay within 0–1000; physical travel depends on servo calibration and mount clearance. Save a center only where the mount can move safely.';$('settings').append(hint)}}catch(_){state=null;$('status').textContent='Reconnecting controls…'}finally{polling=false;availability()}}
+async function stats(){if(retired||document.hidden||!live)return;try{const r=await fetch('/controls/video-state',{cache:'no-store',signal:AbortSignal.timeout(2500)}),s=await r.json();if(r.ok&&!retired&&!document.hidden&&live)$('videoInfo').textContent=s.width&&s.height?s.width+' × '+s.height+' · target '+s.targetFps+' FPS · source '+s.fps+' FPS'+(s.fullScene?' · full scene':'')+' · displayed FPS is measured from complete frames':'Waiting for a camera frame…'}catch(_){}}
+
+function renderNetworkLink(net){const primary=net?.primary||{},icon=$('networkIcon'),title=$('networkTitle'),detail=$('networkDetail'),meta=$('networkMeta');if(!icon||!title||!detail||!meta)return;const type=primary.type||'offline';icon.className='network-link-icon '+(type==='ethernet'?'ethernet':'wifi');if(type==='wifi'){const pct=Number.isFinite(primary.signalPercent)?primary.signalPercent:null,bars=pct===null?0:Math.max(1,Math.min(4,Math.ceil(pct/25)));icon.dataset.bars=String(bars);title.textContent='Wi‑Fi link · '+(pct===null?'connected':pct+'%');detail.textContent=[primary.ssid||primary.name||'Wireless',primary.signalDbm?primary.signalDbm+' dBm':'',primary.state||''].filter(Boolean).join(' · ');meta.textContent=primary.txBitrateMbps?'Tx '+primary.txBitrateMbps+' Mbps':''}else if(type==='ethernet'){delete icon.dataset.bars;title.textContent='Ethernet link · connected';detail.textContent=primary.name||'Wired network';meta.textContent=primary.speedMbps?primary.speedMbps+' Mbps link speed':'Link speed unavailable'}else{icon.dataset.bars='0';title.textContent='Network link · offline';detail.textContent='No active uplink detected';meta.textContent=''}}
+const healthSize=value=>Number.isFinite(value)?(value/1073741824).toFixed(2)+' GiB':'—';
+function viewerDetails(v){
+ if(!v)return 'Viewer details unavailable.';
+ const c=v.counts||{},sessions=Array.isArray(v.sessions)?v.sessions:[],lines=[
+  `${v.total||0} recent sessions · ${v.active||0} active · ${v.networkAddresses??'?'} network address(es)`,
+  `${c.live||0} live · ${c.still||0} still · ${c.paused||0} paused · ${c.hidden||0} hidden`];
+ for(const s of sessions){const age=Number.isFinite(s.lastSeenSeconds)?s.lastSeenSeconds:'?';
+  lines.push(`Session ${s.number||'?'} · ${s.address||'IP unavailable'} · ${s.browser||'Unknown browser'} on ${s.platform||'unknown platform'} · ${s.page||'page'} · ${s.camera||'camera'} · ${s.mode||'mode'}${s.connection==='reconnecting'?' · Reconnecting heartbeat':''} · seen ${age}s ago`)}
+ if(!sessions.length)lines.push('No current browser sessions reported.');
+ lines.push('Sessions are tabs/embedded pages, not people. IP and browser/platform labels are temporary; exact device names are not available. Visible sessions expire after '+(v.expiresAfterSeconds||90)+'s; hidden sessions after '+(v.hiddenExpiresAfterSeconds||35)+'s.');
+ return lines.join('\n')
+}
+async function deviceHealth(){if(retired||document.hidden)return;try{const r=await fetch('/monitor/health',{cache:'no-store',signal:AbortSignal.timeout(3000)}),s=await r.json();if(!r.ok)throw Error();const stale=s.status!=='ready'||!Number.isFinite(s.sampleAgeSeconds)||s.sampleAgeSeconds>8;$('deviceHealth').dataset.stale=String(stale);renderNetworkLink(s.network);$('healthCpu').textContent=Number.isFinite(s.cpuPercent)?s.cpuPercent.toFixed(1)+'%':'Measuring…';$('healthTemp').textContent=Number.isFinite(s.temperatureC)?s.temperatureC.toFixed(1)+' °C':'Unavailable';$('healthRam').textContent=healthSize(s.memory?.usedBytes)+' / '+healthSize(s.memory?.totalBytes);$('healthDisk').textContent=healthSize(s.storage?.usedBytes)+' / '+healthSize(s.storage?.totalBytes);$('healthNote').textContent=(stale?'Starting · ':'Updated '+s.sampleAgeSeconds+'s ago · ')+(s.storage?'Free '+healthSize(s.storage.freeBytes):'Waiting for sample');$('healthWarning').textContent=(s.warnings||[]).join('\n');$('healthViewers').textContent='Active viewers · '+(Number.isFinite(s.viewers?.active)?s.viewers.active:'unavailable');if($('healthViewerDetails'))$('healthViewerDetails').textContent=viewerDetails(s.viewers);$('healthServices').textContent=[`I/O wait: ${Number.isFinite(s.ioWaitPercent)?s.ioWaitPercent.toFixed(1)+'%':'—'} · load: ${(s.load||[]).map(v=>v.toFixed(2)).join(' / ')}`,...(s.services||[]).map(v=>`${v.name}: ${v.active} / ${v.state} · ${v.restarts} restarts`)].join('\n')}catch(_){$('deviceHealth').dataset.stale='true';$('healthNote').textContent='Health unavailable · retrying automatically';$('healthWarning').textContent='Check the CM5 network connection.';if($('healthViewerDetails'))$('healthViewerDetails').textContent='Viewer details unavailable while health is reconnecting.'}}
+let temporaryViewerId='';
+function viewerId(){if(!temporaryViewerId){const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);temporaryViewerId=[...bytes].map(v=>v.toString(16).padStart(2,'0')).join('')}return temporaryViewerId}
+let viewerBusy=false,viewerQueued=false,viewerSignature='',viewerController=null;
+function viewerMode(){return document.hidden?'hidden':(live?'live':'paused')}
+async function viewerPing(action='heartbeat',camera='primary'){
+ try{
+  const mode=viewerMode(),signature=mode+'|'+camera;
+  const payload=JSON.stringify({id:viewerId(),action,mode,page:'portal',camera});
+  if(action==='leave'){viewerSignature='';viewerController?.abort();try{navigator.sendBeacon('/monitor/viewer',new Blob([payload],{type:'text/plain'}))}catch(_){}return}
+  if(retired||(mode==='hidden'&&signature===viewerSignature))return;
+  if(viewerBusy){viewerQueued=true;return}
+  viewerBusy=true;viewerController=new AbortController();const deadline=setTimeout(()=>viewerController.abort(),3000);
+  try{const response=await fetch('/monitor/viewer',{method:'POST',cache:'no-store',headers:{'Content-Type':'text/plain'},body:payload,signal:viewerController.signal});if(response.ok)viewerSignature=signature}
+  finally{clearTimeout(deadline);viewerBusy=false;viewerController=null;if(retired)viewerPing('leave');else if(viewerQueued){viewerQueued=false;viewerPing()}}
+ }catch(_){}
+}
+
+
+
+const q=new URLSearchParams(location.search);
+async function applyCameraFromUrl(){const requested=q.get('camera');if(!requested||!/^[a-z0-9-]+$/.test(requested))return;try{await fetch('/cameras/select',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:requested}),signal:AbortSignal.timeout(5000)})}catch(_){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelMovement();stop(true)}else if(!retired){health();deviceHealth();loadViewProfile();if(live)start()}viewerPing()});
+window.addEventListener('pagehide',()=>{retired=true;cancelMovement();viewerPing('leave');stop(true)});
+window.addEventListener('pageshow',event=>{if(event.persisted){retired=false;health();deviceHealth();loadViewProfile();if(live&&!document.hidden)start();viewerPing()}});
+
+async function bootPortal(){await applyCameraFromUrl();addOrientationPanel();availability();health();deviceHealth();viewerPing();await initialPreview();setInterval(health,1000);setInterval(stats,2000);setInterval(deviceHealth,4000);setInterval(viewerPing,10000);setInterval(loadViewProfile,10000);if(q.get('monitor-embed')==='1'&&parent!==window)parent.postMessage({type:'camera-portal-ready',token:q.get('monitor-token')},'*')}
+const originalApplyCameraFromUrl=applyCameraFromUrl,originalStart=start,originalStop=stop,originalStats=stats,originalLoadViewProfile=loadViewProfile,originalStillClick=$('still').onclick,originalDownloadClick=$('download').onclick,originalAddOrientationPanel=addOrientationPanel,originalViewerPing=viewerPing,originalVideoError=video.onerror;
+let cameraPageSelection=null,pixyPreviewLoopTimer=0,cameraPageUnavailable=false;
+function isCameraPreviewOnly(){return cameraPageSelection?.previewOnly===true}
+function pixyPreviewUrl(){const url=new URL('/monitor/preview.jpg',location.href);url.searchParams.set('camera',cameraPageSelection.id);url.searchParams.set('t',String(Date.now()));return url.href}
+let pixyPreviewGeneration=0,pixyPreviewAbort=null,pixyPreviewObjectUrl='',pixyLastPaint=0;
+function schedulePixyPreview(delay=0){clearTimeout(pixyPreviewLoopTimer);if(!isCameraPreviewOnly()||!live||retired||document.hidden)return;pixyPreviewLoopTimer=setTimeout(()=>loadPixyPreview(),delay)}
+async function loadPixyPreview(single=false){
+ if(!isCameraPreviewOnly()||(!live&&!single)||retired||document.hidden)return;
+ const generation=++pixyPreviewGeneration;pixyPreviewAbort?.abort();const controller=new AbortController();pixyPreviewAbort=controller;let delay=250,nextUrl='',bitmap=null;
+ const timeout=setTimeout(()=>controller.abort(),5000);
+ try{
+  const response=await fetch(pixyPreviewUrl(),{cache:'no-store',signal:pixyPreviewAbort.signal});if(!response.ok)throw Error('Pixy preview unavailable');
+  const bytes=new Uint8Array(await response.arrayBuffer());if(bytes.length<4||bytes.length>8*1024*1024||bytes[0]!==255||bytes[1]!==216||bytes.at(-2)!==255||bytes.at(-1)!==217)throw Error('Incomplete Pixy preview');
+  const blob=new Blob([bytes],{type:'image/jpeg'});bitmap=await window.TCameraPreview.decodeJpeg(blob);
+  if(generation!==pixyPreviewGeneration||retired||document.hidden||(!live&&!single))return;
+  nextUrl=URL.createObjectURL(blob);const previous=pixyPreviewObjectUrl;pixyPreviewObjectUrl=nextUrl;video.src=nextUrl;
+  if(previous)URL.revokeObjectURL(previous);
+  const now=performance.now();$('rate').textContent=single?'Pixy2 still image':pixyLastPaint?Math.min(99,1000/Math.max(1,now-pixyLastPaint)).toFixed(1)+' FPS · displayed':'Pixy preview · live';pixyLastPaint=now;
+ }catch(_){delay=1200;if(generation===pixyPreviewGeneration&&!retired&&!document.hidden)$('rate').textContent=single?'Still image unavailable · try Refresh still':'Pixy preview reconnecting…'}
+ finally{clearTimeout(timeout);bitmap?.close?.();if(generation===pixyPreviewGeneration&&!single)schedulePixyPreview(delay)}
+}
+function applyCameraPageUi(camera){cameraPageSelection=camera||null;const previewOnly=isCameraPreviewOnly(),isPixy=camera?.backend==='pixy',supportsPanTilt=state?.cameraId===camera?.id&&motionSupported();const cards=[...document.querySelectorAll('.workspace>aside>.card')],moveCard=cards.find(card=>card.querySelector('h2')?.textContent.trim()==='Move camera'),ledCard=cards.find(card=>card.querySelector('h2')?.textContent.trim()==='Pixy status LED'),videoSettings=[...document.querySelectorAll('.workspace>section>.card')].find(card=>card.querySelector('h2')?.textContent.trim()==='Video settings');if(moveCard)moveCard.hidden=!supportsPanTilt;if(ledCard)ledCard.hidden=!isPixy;if(videoSettings)videoSettings.hidden=previewOnly;const title=document.querySelector('header h1'),subtitle=document.querySelector('header .muted');if(title)title.textContent=camera?(camera.label+' · Camera controls'):'CM5 · Camera controls';if(subtitle)subtitle.textContent=isPixy?'Pixy2 preview · dedicated pan & tilt controls':previewOnly?'Camera-specific preview · controls for this device':'Direct live video · camera-specific controls';if($('video'))video.alt=camera?camera.label+' preview':'Live CM5 camera';if($('videoInfo')&&previewOnly)$('videoInfo').textContent='Camera-specific preview; refreshes independently and does not switch the CM5 capture camera.'}
+applyCameraFromUrl=async function(){const requested=q.get('camera');let catalog=null,camera=null;try{const response=await fetch('/cameras?rescan=0',{cache:'no-store',signal:AbortSignal.timeout(3000)});if(response.ok){catalog=await response.json();camera=requested?(catalog.cameras||[]).find(item=>item.id===requested):catalog.selected||null}}catch(_){}if(requested&&!camera){cameraPageUnavailable=true;cameraPageSelection=null;const title=document.querySelector('header h1');if(title)title.textContent='Camera no longer detected';$('error').textContent='This physical camera is not currently detected. Return to Camera Command Center and rescan.';$('empty').textContent='Camera disconnected · rescan cameras to reconnect';live=false;return}applyCameraPageUi(camera);if(requested&&!camera?.previewOnly)await originalApplyCameraFromUrl()};
+start=function(){clearTimeout(streamTimer);clearTimeout(pixyPreviewLoopTimer);if(retired||document.hidden)return;if(cameraPageUnavailable){live=false;$('live').textContent='Camera unavailable';return}live=true;$('live').textContent='Pause live';if(isCameraPreviewOnly()&&!(window.CCCLiveTransport?.enabled&&window.CCCLiveTransport?.available)){originalStop(true);pixyPreviewGeneration++;pixyPreviewAbort?.abort();$('rate').textContent='Pixy preview · connecting';$('videoInfo').textContent='Pixy2 camera preview · pan and tilt controls operate the Pixy2 mount.';loadViewProfile();schedulePixyPreview();return}originalStart()};
+stop=function(suspend=false){clearTimeout(pixyPreviewLoopTimer);pixyPreviewGeneration++;pixyPreviewAbort?.abort();originalStop(suspend)};
+loadViewProfile=async function(){return originalLoadViewProfile(cameraPageSelection?.id||profileCameraId())};
+stats=async function(){if(!isCameraPreviewOnly())return originalStats()};
+video.onload=()=>{if(retired)return;if(isCameraPreviewOnly()||!live){video.hidden=false;previewCanvas.hidden=true;$('empty').hidden=true;if(!live&&!isCameraPreviewOnly())$('rate').textContent='Still image'}applyViewProfile()};
+video.onerror=()=>{if(!live)$('rate').textContent='Still image unavailable · try Refresh still'};
+$('still').onclick=()=>{if(!isCameraPreviewOnly())return originalStillClick?.();stop();loadViewProfile();$('rate').textContent='Loading Pixy still image…';loadPixyPreview(true)};
+$('download').onclick=async()=>{if(!isCameraPreviewOnly())return originalDownloadClick?.();try{const response=await fetch(pixyPreviewUrl(),{cache:'no-store',signal:AbortSignal.timeout(5000)});if(!response.ok)throw Error('Pixy2 still image is unavailable');const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='pixy2-'+new Date().toISOString().replace(/[:.]/g,'-')+'.jpg';link.click();setTimeout(()=>URL.revokeObjectURL(url),10000);$('error').textContent='Pixy2 still downloaded to this device.'}catch(error){$('error').textContent=error.message}};
+viewerPing=function(action='heartbeat'){return originalViewerPing(action,cameraPageSelection?.id||'primary')};
+addOrientationPanel=function(){originalAddOrientationPanel();const cards=[...document.querySelectorAll('.workspace>section>.card')],panel=cards.at(-1);if(panel&&isCameraPreviewOnly())panel.hidden=true};
+const applyCameraPageUiBeforeOv5647=applyCameraPageUi;
+applyCameraPageUi=function(camera){
+ applyCameraPageUiBeforeOv5647(camera);
+ const mountedCamera=state?.cameraId===camera?.id&&motionSupported();
+ const cards=[...document.querySelectorAll('.workspace>aside>.card')];
+ const moveCard=cards.find(card=>card.querySelector('h2')?.textContent.trim()==='Move camera');
+ if(moveCard)moveCard.hidden=!mountedCamera;
+ const subtitle=document.querySelector('header .muted');
+ if(subtitle&&mountedCamera)subtitle.textContent='Direct live video · manual mount pan & tilt';
+ const ledCard=cards.find(card=>card.querySelector('h2')?.textContent.trim()==='Pixy status LED');
+ if(ledCard){
+  const title=ledCard.querySelector('h2');
+  if(title)title.textContent='Pixy2 RGB LED';
+  if($('led'))$('led').textContent='Set color / On';
+  if($('ledOff'))$('ledOff').textContent='Turn off';
+  if(!ledCard.querySelector('.pixy-led-help')){
+   const help=document.createElement('p');help.className='muted pixy-led-help';
+   help.textContent='Choose a color and brightness, then apply it. Turn off extinguishes the Pixy2 RGB LED.';
+   const toolbar=$('led')?.parentElement;if(toolbar)ledCard.insertBefore(help,toolbar);
+  }
+ }
+};
+bootPortal();
+})();
+</script>
+<style id="cm5-controls-fullscreen-theme">
+#stage.fullscreen-fallback{position:fixed;inset:0;z-index:10000;width:100vw;height:100dvh;aspect-ratio:auto;border-radius:0}#stage.fullscreen-fallback .overlay{display:flex}body.cm5-fullscreen-lock{overflow:hidden}
+#stage .overlay{left:0;right:0;bottom:0;transform:none;width:100%;max-height:100%;padding:24px 10px max(10px,env(safe-area-inset-bottom));border:0!important;border-radius:0;background:linear-gradient(transparent,#000b)!important;z-index:12;opacity:1;visibility:visible;transition:opacity .18s ease,visibility .18s}
+#stage .full-move-toolbar{flex-wrap:nowrap;justify-content:safe center;width:100%;max-width:100%;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;touch-action:pan-x}
+#stage .full-move-toolbar button{flex:0 0 auto;min-width:44px;min-height:40px;height:40px;width:auto;padding:0 12px;border:1px solid var(--line)!important;border-radius:10px;background:var(--panel)!important;color:var(--ink)!important;font:700 13px/1.25 system-ui,sans-serif!important;letter-spacing:normal;text-transform:none;white-space:nowrap;box-shadow:0 2px 8px #0002}
+#stage .full-move-toolbar button[aria-pressed="true"],#stage #fullMoveToggle[aria-expanded="true"]{border-color:var(--mint)!important;color:var(--mint)!important}
+#stage .full-move-toolbar .fullscreen-record{color:#e75e75!important}#stage .full-move-toolbar .fullscreen-record[aria-pressed="true"]{border-color:#e75e75!important}
+#stage .full-move-panel{position:absolute;bottom:72px;right:12px;width:min(320px,calc(100% - 24px));max-height:calc(100dvh - 100px);background:var(--panel)!important;border:1px solid var(--line);padding:12px;box-shadow:0 8px 28px #0005}
+#stage .fullscreen-capture-status{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px)}
+#stage.fullscreen-controls-hidden .overlay:not(:focus-within){opacity:0;visibility:hidden;pointer-events:none}
+#stage .overlay button:focus-visible,#stage .overlay select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+:root[data-theme="light"] #stage .overlay{background:linear-gradient(transparent,#ffffffed)!important}
+@media(prefers-color-scheme:light){:root[data-theme="auto"] #stage .overlay{background:linear-gradient(transparent,#ffffffed)!important}}
+@media(prefers-reduced-motion:reduce){#stage .overlay{transition:none}}
+
+/* Presentation layers stay above both native JPEG and the efficient decoder. */
+#stage #rate{z-index:7;pointer-events:none;border:1px solid var(--line);background:var(--panel);color:var(--mint);font:800 12px/1.25 system-ui;box-shadow:0 2px 10px #0003;font-variant-numeric:tabular-nums}
+#stage .ccc-zoom-badge{top:52px}
+#stage .full-move-panel{z-index:14;transform:none;overscroll-behavior:contain}
+#stage .ccc-zoom-panel{z-index:14}
+#stage .ccc-zoom-toggle::before{content:'⌕';margin-right:6px;font:800 19px system-ui}
+#stage .full-move-toolbar button:hover{border-color:var(--mint)!important;box-shadow:0 2px 10px #0003}
+#stage .full-move-toolbar button:active{transform:translateY(1px)}
+#stage .full-move-panel button:focus-visible,#stage .full-move-panel select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+</style></body></html>
+
+<link rel="stylesheet" href="/live_transport.css"><script src="/live_stream.js?v=20261020-controls-2"></script><script src="/live_transport.js?v=20261020-controls-2"></script>
